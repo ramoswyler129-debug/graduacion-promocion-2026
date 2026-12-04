@@ -1,0 +1,6429 @@
+/* =========================================
+1. CONFIGURACIÓN GENERAL Y VARIABLES
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --azul: #0b1730;
+    --azul-undac: #17365D;
+    --rojo-undac: #B51F35;
+    --dorado: #e5c36c;
+    --blanco: #f5e7bd;
+}
+
+body {
+    min-height: 100vh;
+    background: #050b18;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    color: var(--blanco);
+    overflow: hidden;
+}
+
+/* =========================================
+2. CONTENEDOR PRINCIPAL Y PÁGINAS
+   ========================================= */
+.contenedor {
+    position: relative;
+    width: min(92vw, 1280px);
+    aspect-ratio: 16 / 9;
+    max-height: 88vh;
+    overflow: hidden;
+    background: linear-gradient(
+        125deg,
+        #17365D 0%,
+        #17365D 31.5%,
+        #D4AF55 31.5%,
+        #D4AF55 32%,
+        #FFFDF7 32%,
+        #FFFDF7 67.5%,
+        #D4AF55 67.5%,
+        #D4AF55 68%,
+        #B51F35 68%,
+        #B51F35 100%
+    );
+}
+
+/* =========================================
+CUADRO DORADO COMPLETO (4 ESQUINAS CERRADAS)
+   ========================================= */
+.tira-dorada {
+    position: absolute;
+    background: linear-gradient(
+        180deg,
+        #fff6bd 0%,
+        #ffd700 18%,
+        #d4a017 45%,
+        #a66b00 70%,
+        #ffdf65 88%,
+        #b8860b 100%
+    );
+    box-shadow:
+        0 0 12px rgba(255, 215, 0, 0.45),
+        inset 0 0 4px rgba(255, 255, 255, 0.75);
+    pointer-events: none;
+    z-index: 8;
+}
+
+/* COSTADOS IZQUIERDO Y DERECHO (UN POCO MÁS ANCHOS) */
+.tira-izquierda,
+.tira-derecha {
+    top: 0;
+    bottom: 0;
+    width: clamp(14px, 2.2vw, 32px);
+    transform: none;
+}
+
+.tira-izquierda {
+    left: 0;
+}
+
+.tira-derecha {
+    right: 0;
+}
+
+/* ARRIBA Y ABAJO (UN POCO MÁS ALTOS) */
+.tira-superior,
+.tira-inferior {
+    left: 0;
+    right: 0;
+    height: clamp(14px, 2.2vw, 32px);
+    transform: none;
+}
+
+.tira-superior {
+    top: 0;
+}
+
+.tira-inferior {
+    bottom: 0;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+@media (max-width: 700px) {
+    .tira-izquierda,
+    .tira-derecha {
+        width: 11px;
+    }
+
+    .tira-superior,
+    .tira-inferior {
+        height: 11px;
+    }
+}
+
+.pagina {
+    position: absolute;
+    inset: 0;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(35px);
+    transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s;
+}
+
+.pagina.activa {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+    z-index: 2;
+}
+
+.portada {
+    position: relative;
+    overflow: hidden;
+}
+
+/* =========================================
+3. CABECERA DE LOGOS Y ESCUDO CENTRAL
+   ========================================= */
+.cabecera-logos {
+    position: absolute;
+    top: 34px;
+    left: 35px;
+    right: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 5;
+}
+
+.grupo-logo {
+    width: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+.grupo-logo img {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+}
+
+.grupo-logo p {
+    color: var(--dorado);
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1.5;
+    letter-spacing: 1px;
+}
+
+.escudo-estrellas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.escudo-estrellas img {
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+}
+
+.escudo-estrellas span {
+    color: var(--dorado);
+    font-size: 35px;
+    text-shadow: 0 0 15px #e5c36c88;
+    animation: brillo 2s infinite alternate;
+}
+
+/* 1. UNIVERSIDAD NACIONAL */
+.grupo-central p {
+    margin-top: 12px;
+    font-family: Georgia, serif;
+    font-size: clamp(12px, 1.3vw, 17px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    line-height: 1.2;
+    background: linear-gradient(
+        180deg,
+        #fff9d6 0%,
+        #ffe878 15%,
+        #ffd700 30%,
+        #d4a017 48%,
+        #a66b00 65%,
+        #ffdf65 82%,
+        #fff2a6 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter:
+        drop-shadow(0 2px 1px #754900)
+        drop-shadow(0 3px 2px #a66b00)
+        drop-shadow(0 0 5px #e5b93b99);
+}
+
+/* =========================================
+4. CONTENIDO DE PORTADA (ORDEN VERTICAL)
+   ========================================= */
+.portada .contenido-portada {
+    margin-top: 140px;
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    z-index: 4;
+}
+
+/* Se oculta la línea divisoria en portada según tu diseño */
+.portada .linea {
+    display: none;
+}
+
+.portada .universidad-portada {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: clamp(13px, 1.45vw, 19px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    line-height: 1.2;
+
+    /* Dorado claro y luminoso */
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #fffbe0 25%,
+        #ffe985 55%,
+        #f7cf54 80%,
+        #fff6c2 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* Sombra oscura suave para dar contraste sobre fondo claro */
+    filter:
+        drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55))
+        drop-shadow(0 0 6px rgba(255, 223, 90, 0.45));
+}
+
+/* 2. DANIEL ALCIDES CARRIÓN */
+.portada h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(24px, 3.8vw, 52px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    margin: 0;
+    background: linear-gradient(
+        180deg,
+        #fff9d6 0%,
+        #ffe878 15%,
+        #ffd700 30%,
+        #d4a017 48%,
+        #a66b00 65%,
+        #ffdf65 82%,
+        #fff2a6 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter:
+        drop-shadow(0 2px 1px #754900)
+        drop-shadow(0 3px 2px #a66b00)
+        drop-shadow(0 0 5px #e5b93b99);
+}
+
+/* 3. PROMOCIÓN 2026 */
+.portada h2,
+.portada h2 span {
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 3.2vw, 44px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin: 2px 0;
+    color: var(--rojo-undac);
+    -webkit-text-fill-color: var(--rojo-undac);
+    background: none;
+    text-shadow:
+        0 1px 1px #000000,
+        0 2px 3px #000000,
+        0 0 5px #000000,
+        0 0 9px rgba(0, 0, 0, 0.85),
+        0 0 14px rgba(0, 0, 0, 0.65);
+}
+
+/* 4. GENERACIÓN DORADA – INNOVACIÓN Y SABER */
+.portada .especialidad {
+    font-size: clamp(12px, 1.5vw, 20px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.25;
+    margin: 2px 0;
+    color: var(--azul-undac);
+    -webkit-text-fill-color: var(--azul-undac);
+    background: none;
+    text-shadow:
+        0 1px 1px #000000,
+        0 2px 3px #000000,
+        0 0 5px #000000,
+        0 0 9px rgba(0, 0, 0, 0.85),
+        0 0 14px rgba(0, 0, 0, 0.65);
+}
+
+/* 5. FRASE / DESAFÍOS */
+.portada .frase {
+    max-width: 560px;
+    font-size: clamp(12px, 1.4vw, 18px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.35;
+    margin: 2px 0 6px;
+    background: linear-gradient(
+        180deg,
+        #FFF9D6 0%,
+        #FFE878 15%,
+        #FFD700 30%,
+        #D4A017 48%,
+        #A66B00 65%,
+        #FFDF65 82%,
+        #FFF2A6 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* =========================================
+5. ILUSTRACIONES INFERIORES DE PORTADA
+   ========================================= */
+.birrete-portada {
+    position: absolute;
+    width: clamp(120px, 18vw, 230px);
+    height: auto;
+    object-fit: contain;
+    left: 35px;
+    bottom: 45px;
+    z-index: 3;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.25));
+}
+
+.graduados-portada {
+    position: absolute;
+    width: clamp(120px, 18vw, 230px);
+    height: auto;
+    object-fit: contain;
+    right: 35px;
+    left: auto;
+    bottom: 45px;
+    z-index: 3;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.25));
+}
+
+/* =========================================
+6. PÁGINAS INTERNAS Y EVENTO
+   ========================================= */
+.linea {
+    width: 110px;
+    height: 2px;
+    background: var(--dorado);
+    margin: 0 auto 25px;
+}
+
+.titulo-pagina {
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 3.5vw, 45px);
+    color: var(--dorado);
+    margin-bottom: 25px;
+}
+
+.texto-pagina {
+    max-width: 850px;
+    color: #e8edf7;
+    font-size: clamp(15px, 1.7vw, 22px);
+    line-height: 1.8;
+}
+
+.espacio {
+    margin-top: 25px;
+}
+
+.nombre-graduado {
+    color: var(--blanco);
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 3.5vw, 42px);
+    margin: 20px 0;
+}
+
+.detalle-evento {
+    margin-top: 20px;
+    line-height: 2;
+    font-size: clamp(14px, 1.5vw, 19px);
+    color: #e8edf7;
+}
+
+.detalle-evento strong {
+    color: var(--dorado);
+}
+
+/* =========================================
+7. BOTONES Y NAVEGACIÓN
+   ========================================= */
+button {
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.boton-principal {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 16px 34px;
+    border: 2px solid #B8860B;
+    border-radius: 50px;
+    background: linear-gradient(
+        120deg,
+        #A87912,
+        #FFD700,
+        #DAA520,
+        #FFF0A6,
+        #B8860B
+    );
+    background-size: 200% 200%;
+    color: #4A2600;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    overflow: hidden;
+    box-shadow:
+        0 0 12px rgba(212, 175, 55, 0.45),
+        0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: brilloBoton 4s ease infinite;
+}
+
+.boton-principal::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 0, 0, 0.85),
+        rgba(255, 80, 80, 0.95),
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: reflejoRojo 3s infinite;
+}
+
+.boton-principal:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow:
+        0 0 18px rgba(255, 215, 0, 0.8),
+        0 0 30px rgba(255, 0, 0, 0.25);
+}
+
+.boton-principal.reiniciar {
+    background: linear-gradient(
+        135deg,
+        #FFF2B0 0%,
+        #FFD700 25%,
+        #D4A017 50%,
+        #F5D76E 75%,
+        #B8860B 100%
+    );
+    color: #17365D;
+    -webkit-text-fill-color: #17365D;
+    border: 2px solid #A87912;
+    padding: 16px 38px;
+    box-shadow:
+        0 4px 10px rgba(120, 80, 0, 0.25),
+        0 0 8px rgba(212, 175, 55, 0.25);
+}
+
+.boton-principal.reiniciar::before {
+    display: none;
+}
+
+.boton-principal.reiniciar:hover {
+    transform: translateY(-4px) scale(1.04);
+    background: linear-gradient(
+        135deg,
+        #FFF9D6,
+        #FFD700,
+        #DAA520
+    );
+    box-shadow:
+        0 6px 16px rgba(184, 134, 11, 0.4),
+        0 0 12px rgba(255, 215, 0, 0.35);
+}
+
+.boton-nav {
+    background: transparent;
+    color: var(--dorado);
+    border: 1px solid var(--dorado);
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-size: 12px;
+}
+
+.boton-nav:hover:not(:disabled) {
+    background: var(--dorado);
+    color: var(--azul);
+}
+
+.boton-nav:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.progreso-fondo {
+    flex: 1;
+    height: 4px;
+    background: #ffffff35;
+    overflow: hidden;
+}
+
+.progreso {
+    width: 25%;
+    height: 100%;
+    background: var(--dorado);
+    transition: width 0.4s ease;
+}
+
+.generacion {
+    white-space: nowrap;
+}
+
+.contenedor.portada-activa .navegacion {
+    display: none;
+}
+
+/* =========================================
+8. ANIMACIONES
+   ========================================= */
+@keyframes brillo {
+    from {
+        opacity: 0.6;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes brilloBoton {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes reflejoRojo {
+    0% {
+        left: -100%;
+    }
+    60%, 100% {
+        left: 150%;
+    }
+}
+
+/* =========================================
+9. RESPONSIVE (CELULARES <= 700PX)
+   ========================================= */
+@media (max-width: 700px) {
+    .contenedor {
+        width: 96vw;
+        max-height: 85vh;
+    }
+
+    .pagina {
+        padding: 20px;
+    }
+
+    .cabecera-logos {
+        top: 25px;
+        left: 12px;
+        right: 12px;
+    }
+
+    .grupo-logo {
+        width: 105px;
+        gap: 5px;
+    }
+
+    .grupo-logo img {
+        width: 58px;
+        height: 58px;
+    }
+
+    .grupo-logo p {
+        font-size: 7px;
+        letter-spacing: 0;
+    }
+
+    .escudo-estrellas {
+        gap: 7px;
+    }
+
+    .escudo-estrellas img {
+        width: 65px;
+        height: 65px;
+    }
+
+    .escudo-estrellas span {
+        font-size: 20px;
+    }
+
+    .grupo-central p {
+        margin-top: 6px;
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .portada .contenido-portada {
+        margin-top: 105px;
+        gap: 5px;
+        max-width: 92%;
+    }
+
+    .portada .frase {
+        max-width: 280px;
+    }
+
+    .birrete-portada {
+        width: 100px;
+        left: 15px;
+        bottom: 15px;
+    }
+
+    .graduados-portada {
+        width: 100px;
+        right: 15px;
+        left: auto;
+        bottom: 15px;
+    }
+
+    .navegacion {
+        bottom: 45px;
+    }
+
+    .boton-nav {
+        padding: 8px 12px;
+        font-size: 10px;
+    }
+
+    .pie {
+        bottom: 15px;
+        font-size: 8px;
+        gap: 7px;
+    }
+}
+
+.tira-dorada {
+    position: absolute;
+    background: linear-gradient(
+        180deg,
+        #fff6bd 0%,
+        #ffd700 18%,
+        #d4a017 45%,
+        #a66b00 70%,
+        #ffdf65 88%,
+        #b8860b 100%
+    );
+    box-shadow:
+        0 0 12px rgba(255, 215, 0, 0.45),
+        inset 0 0 4px rgba(255, 255, 255, 0.75);
+    pointer-events: none;
+    z-index: 6;
+}
+
+/* COSTADOS (IZQUIERDA Y DERECHA) */
+.tira-izquierda,
+.tira-derecha {
+    top: 0;
+    bottom: 0;
+    width: clamp(10px, 1.6vw, 24px);
+    transform: none;
+}
+
+.tira-izquierda {
+    left: 0;
+}
+
+.tira-derecha {
+    right: 0;
+}
+
+/* ARRIBA Y ABAJO */
+.tira-superior,
+.tira-inferior {
+    left: 0;
+    right: 0;
+    height: clamp(10px, 1.6vw, 24px);
+}
+
+.tira-superior {
+    top: 0;
+}
+
+.tira-inferior {
+    bottom: 0;
+}
+
+@media (max-width: 700px) {
+    .tira-izquierda,
+    .tira-derecha {
+        width: 8px;
+    }
+
+    .tira-superior,
+    .tira-inferior {
+        height: 8px;
+    }
+}
+
+/* BOTÓN DORADO GIRATORIO */
+.boton-giratorio {
+    position: relative;
+    width: 330px;
+    height: 65px;
+    padding: 0;
+    border: 2px solid #c18b00;
+    border-radius: 50px;
+    background: linear-gradient(
+        120deg,
+        #a96800,
+        #ffdf55,
+        #fff0a6,
+        #d99b00,
+        #ffdb55
+    );
+    box-shadow:
+        0 0 12px #ffcf32,
+        0 0 25px rgba(255, 190, 0, 0.65),
+        inset 0 3px 5px rgba(255,255,255,0.7),
+        inset 0 -4px 7px rgba(110,65,0,0.4);
+    cursor: pointer;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+    animation: brilloBoton 2s infinite alternate;
+}
+
+.boton-giratorio .cara {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    transition: transform 0.8s ease;
+}
+
+.cara-frontal {
+    color: #573300;
+    transform: rotateY(0deg);
+}
+
+.cara-trasera {
+    color: #ffffff;
+    background: linear-gradient(
+        120deg,
+        #142f55,
+        #24558b,
+        #102544
+    );
+    border: 2px solid #ffda55;
+    transform: rotateY(180deg);
+}
+
+/* LÍNEA DORADA INFERIOR */
+.linea-cierre-dorada {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background: linear-gradient(
+        to bottom,
+        #fff3a0,
+        #ffd700,
+        #b87900,
+        #ffe66b,
+        #a96b00
+    );
+    box-shadow:
+        0 0 8px rgba(255, 215, 0, 0.8),
+        inset 0 2px 3px rgba(255,255,255,0.8);
+    z-index: 20;
+}
+
+
+/* =========================================
+PÁGINA 2 - INVITACIÓN SIN CUADRO
+========================================= */
+
+.pagina-mensaje {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding: 30px 55px;
+    overflow-y: auto;
+}
+
+/* CONTENIDO DIRECTAMENTE SOBRE EL FONDO */
+.pagina-mensaje .contenido-mensaje {
+    width: 90%;
+    max-width: 1100px;
+    margin: 15px auto;
+    padding: 10px 20px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    text-align: center;
+}
+
+/* TÍTULO */
+.encabezado-invitacion h1 {
+    color: #17365D;
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 3vw, 39px);
+    font-weight: 900;
+    line-height: 1.25;
+    text-shadow: 1px 2px 3px rgba(0,0,0,0.25);
+}
+
+.encabezado-invitacion h1 span {
+    display: block;
+    color: #B51F35;
+    margin-top: 5px;
+}
+
+/* FRASE */
+.frase-invitacion {
+    color: #9a6a08;
+    font-size: 19px;
+    font-weight: bold;
+    font-style: italic;
+    margin: 12px 0;
+}
+
+/* SEPARADOR */
+.separador-invitacion {
+    width: 120px;
+    height: 4px;
+    margin: 15px auto 20px;
+    background: linear-gradient(
+        90deg, #17365D, #e5c36c, #B51F35
+    );
+}
+
+/* SUBTÍTULO */
+.subtitulo-invitacion {
+    color: #B51F35;
+    font-size: clamp(17px, 2vw, 23px);
+    font-weight: 900;
+    margin: 15px 0 20px;
+}
+
+/* PÁRRAFOS */
+.mensaje-formal {
+    max-width: 1000px;
+    margin: auto;
+    text-align: justify;
+}
+
+.mensaje-formal p {
+    color: #17365D;
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 12px 0;
+    text-shadow: 0 1px 1px rgba(255,255,255,0.45);
+}
+
+.mensaje-formal strong {
+    color: #B51F35;
+    font-weight: 900;
+}
+
+/* DESPEDIDA */
+.cierre-invitacion {
+    color: #17365D;
+    font-size: 18px;
+    font-weight: 900;
+    margin: 20px 0 12px;
+}
+
+/* FIRMA */
+.firma-invitacion p {
+    color: #76521b;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.firma-invitacion h3 {
+    color: #a87513;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin: 8px 0;
+}
+
+/* CELULARES */
+@media (max-width: 700px) {
+    .pagina-mensaje {
+        padding: 20px 12px;
+    }
+
+    .pagina-mensaje .contenido-mensaje {
+        width: 96%;
+        padding: 10px;
+    }
+
+    .mensaje-formal p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .frase-invitacion {
+        font-size: 15px;
+    }
+}
+
+/* =========================================
+CONTROL CORRECTO DE LAS PÁGINAS
+========================================= */
+
+/* Mantener el diseño original FLEX */
+.pagina {
+    display: flex;
+    position: absolute;
+    inset: 0;
+}
+
+/* Página activa */
+.pagina.activa {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+    z-index: 2;
+}
+
+/* =========================================
+PÁGINA 2 - INVITACIÓN
+========================================= */
+
+.pagina-mensaje {
+    justify-content: flex-start;
+    align-items: center;
+    padding: 25px 35px 40px;
+    overflow-y: auto;
+}
+
+.pagina-mensaje .contenido-mensaje {
+    display: block;
+    position: relative;
+    flex: 0 0 auto;
+    width: 88%;
+    max-width: 1150px;
+    margin: 15px auto;
+    visibility: visible;
+    opacity: 1;
+}
+
+/* =========================================
+HOJA HORIZONTAL ELEGANTE - PÁGINA 2
+========================================= */
+
+.pagina-mensaje {
+    padding: 35px 55px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    justify-content: center;
+}
+
+/* HOJA HORIZONTAL */
+.hoja-horizontal {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    min-height: 480px;
+    margin: auto;
+    padding: 35px 65px;
+
+    background: #fffdf7;
+
+    /* Ribete dorado inferior y lateral */
+    border-bottom: 5px solid #c69b32;
+    border-left: 2px solid #e5c36c;
+
+    box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+
+    overflow: hidden;
+}
+
+/* RIBETE ORNAMENTAL DE LA ESQUINA SUPERIOR DERECHA */
+.ribete-esquina {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 145px;
+    height: 145px;
+
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            transparent 45px,
+            #d5ad4d 46px,
+            #f5dc91 49px,
+            transparent 52px
+        ),
+        linear-gradient(
+            135deg,
+            transparent 48%,
+            #d5ad4d 49%,
+            #f5dc91 51%,
+            transparent 53%
+        );
+
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+/* DETALLE ORNAMENTAL INTERIOR */
+.ribete-esquina::before {
+    content: "✦";
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    color: #bd8c24;
+    font-size: 27px;
+}
+
+.ribete-esquina::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 75px;
+    height: 75px;
+    border-top: 3px double #c69b32;
+    border-right: 3px double #c69b32;
+    border-radius: 0 20px 0 0;
+}
+
+/* CONTENIDO */
+.contenido-hoja {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+/* TÍTULOS */
+.contenido-hoja h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 3vw, 36px);
+    color: #17365D;
+    margin-bottom: 5px;
+}
+
+.contenido-hoja h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(20px, 2.5vw, 30px);
+    color: #B51F35;
+    margin-bottom: 8px;
+}
+
+.frase-hoja {
+    color: #a77b22;
+    font-size: 16px;
+    font-style: italic;
+    font-weight: bold;
+}
+
+.separador-hoja {
+    width: 110px;
+    height: 3px;
+    margin: 17px auto;
+    background: linear-gradient(
+        90deg,
+        #17365D,
+        #e5c36c,
+        #B51F35
+    );
+}
+
+/* SUBTÍTULO */
+.contenido-hoja h3 {
+    color: #B51F35;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+/* PÁRRAFOS */
+.contenido-hoja p:not(.frase-hoja):not(.despedida-hoja):not(.firma-hoja) {
+    color: #26364a;
+    font-size: 15px;
+    line-height: 1.65;
+    text-align: justify;
+    margin: 12px 0;
+}
+
+.contenido-hoja strong {
+    color: #a77b22;
+}
+
+/* DESPEDIDA */
+.despedida-hoja {
+    color: #17365D;
+    font-weight: bold;
+    font-size: 16px;
+    margin-top: 18px;
+}
+
+/* FIRMA */
+.firma-hoja {
+    color: #76521b;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+/* ADAPTACIÓN */
+@media (max-width: 700px) {
+
+    .pagina-mensaje {
+        padding: 20px 12px;
+    }
+
+    .hoja-horizontal {
+        padding: 30px 20px;
+        min-height: auto;
+    }
+
+    .ribete-esquina {
+        width: 90px;
+        height: 90px;
+    }
+
+    .contenido-hoja h3 {
+        font-size: 15px;
+    }
+
+    .contenido-hoja p:not(.frase-hoja):not(.despedida-hoja):not(.firma-hoja) {
+        font-size: 13px;
+    }
+}
+
+/* TÍTULO DORADO PURO */
+.contenido-hoja h1 {
+    color: #D4AF37;
+    background: linear-gradient(
+        180deg,
+        #FFF2A6 0%,
+        #FFD700 30%,
+        #D4AF37 60%,
+        #B8860B 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    font-family: Georgia, serif;
+    font-weight: 900;
+
+    text-shadow: none;
+
+    filter: drop-shadow(0 2px 2px rgba(120, 80, 0, 0.25));
+}
+
+/* ENCABEZADO CON FECHA */
+.encabezado-hoja {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+}
+
+.encabezado-hoja h1 {
+    margin: 0;
+}
+
+.fecha-evento {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 65px;
+    padding: 7px 12px;
+    border: 1px solid #D4AF37;
+    border-radius: 6px;
+    background: #fff9e8;
+    color: #A77B22;
+}
+
+.fecha-evento span {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.fecha-evento strong {
+    font-size: 18px;
+    color: #D4AF37;
+}
+
+/* LUGAR DEL EVENTO */
+.lugar-evento {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px auto 12px;
+    padding: 12px;
+    max-width: 480px;
+    border-top: 1px solid #e5c36c;
+    border-bottom: 1px solid #e5c36c;
+    text-align: left;
+}
+
+.icono-lugar {
+    font-size: 27px;
+}
+
+.lugar-evento strong {
+    display: block;
+    color: #17365D;
+    font-size: 12px;
+}
+
+.lugar-evento p {
+    margin: 4px 0 !important;
+    color: #26364a !important;
+    font-size: 14px !important;
+}
+
+.lugar-evento a {
+    color: #A77B22;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* VENTANA DE ASISTENCIA */
+.asistencia-evento {
+    max-width: 390px;
+    margin: 15px auto 5px;
+    padding: 13px 22px;
+    border: 1px solid #D4AF37;
+    border-radius: 8px;
+    background: #fffaf0;
+    text-align: center;
+}
+
+.asistencia-evento > strong {
+    color: #17365D;
+    font-size: 14px;
+}
+
+.asistencia-evento p {
+    color: #526071 !important;
+    font-size: 12px !important;
+    text-align: center !important;
+    margin: 6px 0 !important;
+}
+
+.asistencia-evento button {
+    margin-top: 7px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    background: #17365D;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.asistencia-evento button:hover {
+    background: #D4AF37;
+    color: #17365D;
+    transform: translateY(-2px);
+}
+
+#mensajeAsistencia {
+    color: #A77B22 !important;
+    font-weight: bold;
+}
+
+/* ENCABEZADO Y FECHA */
+.encabezado-hoja {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 8px;
+}
+
+.encabezado-hoja h1 {
+    margin: 0;
+    color: #D4AF37;
+}
+
+.fecha-evento {
+    padding: 7px 12px;
+    border-left: 2px solid #D4AF37;
+    text-align: left;
+}
+
+.fecha-evento span {
+    display: block;
+    color: #A77B22;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.fecha-evento strong {
+    color: #17365D;
+    font-size: 14px;
+}
+
+/* COLORES ORIGINALES DEL TEXTO DE INVITACIÓN */
+
+.contenido-hoja h1 {
+    color: #D4AF37;
+    background: none;
+    -webkit-text-fill-color: #D4AF37;
+    text-shadow: none;
+    filter: none;
+}
+
+.contenido-hoja h2 {
+    color: #B51F35;
+}
+
+.contenido-hoja .frase-hoja {
+    color: #A77B22;
+}
+
+.contenido-hoja h3 {
+    color: #B51F35;
+}
+
+.contenido-hoja p:not(.frase-hoja):not(.despedida-hoja):not(.firma-hoja) {
+    color: #26364a;
+}
+
+.contenido-hoja .despedida-hoja {
+    color: #17365D;
+}
+
+.contenido-hoja .firma-hoja {
+    color: #76521b;
+}
+
+.contenido-hoja .firma-hoja strong {
+    color: #A77B22;
+}
+
+/* ==========================================
+CORRECCIÓN DEFINITIVA DE DISTRIBUCIÓN
+PÁGINA 2 - INVITACIÓN
+========================================== */
+
+.pagina-mensaje {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 55px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.hoja-horizontal {
+    position: relative;
+    width: 100%;
+    max-width: 1180px;
+    min-height: 0;
+    margin: auto;
+    padding: 30px 65px;
+    flex-shrink: 0;
+
+    background: #fffdf7;
+    border-left: 2px solid #e5c36c;
+    border-bottom: 5px solid #c69b32;
+
+    box-shadow: 0 5px 18px rgba(0,0,0,.15);
+    overflow: hidden;
+}
+
+.contenido-hoja {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    text-align: center;
+}
+
+.encabezado-hoja {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 0;
+}
+
+.contenido-hoja h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 900;
+    color: #D4AF37;
+    margin: 0;
+    background: none;
+    -webkit-text-fill-color: #D4AF37;
+    text-shadow: 0 2px 2px rgba(120,80,0,.25);
+}
+
+.contenido-hoja h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(21px, 2.5vw, 30px);
+    color: #B51F35;
+    margin: 0;
+}
+
+.contenido-hoja .frase-hoja {
+    color: #A77B22;
+    font-size: 16px;
+    font-weight: bold;
+    font-style: italic;
+    margin: 5px 0;
+}
+
+.contenido-hoja h3 {
+    color: #B51F35;
+    font-size: 19px;
+    margin: 12px 0;
+}
+
+.contenido-hoja p:not(.frase-hoja):not(.despedida-hoja) {
+    color: #26364a;
+    font-size: 15px;
+    line-height: 1.55;
+    text-align: justify;
+    margin: 10px 0;
+}
+
+.contenido-hoja strong {
+    color: #A77B22;
+}
+
+.contenido-hoja .despedida-hoja {
+    color: #17365D;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    margin: 12px 0;
+}
+
+.separador-hoja {
+    width: 110px;
+    height: 3px;
+    margin: 12px auto;
+    background: linear-gradient(
+        90deg, #17365D, #e5c36c, #B51F35
+    );
+}
+
+.lugar-evento {
+    position: relative;
+    z-index: 2;
+    margin: 12px auto;
+}
+
+.asistencia-evento {
+    position: relative;
+    z-index: 2;
+    margin: 12px auto 5px;
+}
+
+.firma-hoja {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-top: 10px;
+    color: #76521b;
+    font-family: Georgia, serif;
+}
+
+.firma-hoja strong {
+    color: #A77B22;
+}
+
+@media (max-width: 700px) {
+
+    .pagina-mensaje {
+        padding: 18px 12px;
+    }
+
+    .hoja-horizontal {
+        padding: 28px 18px;
+    }
+
+    .contenido-hoja h3 {
+        font-size: 15px;
+    }
+
+    .contenido-hoja p:not(.frase-hoja):not(.despedida-hoja) {
+        font-size: 13px;
+    }
+
+    .lugar-evento {
+        gap: 8px;
+    }
+}
+
+
+/* ==========================================
+MEJORA PROFESIONAL - PÁGINA 2
+INVITACIÓN FORMAL DE GRADUACIÓN 2026
+   ========================================== */
+
+.pagina-mensaje {
+    padding: 28px 45px;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* HOJA PRINCIPAL */
+.pagina-mensaje .hoja-horizontal {
+    width: 100%;
+    max-width: 1180px;
+    margin: auto;
+    padding: 32px 55px;
+    flex-shrink: 0;
+
+    background:
+        linear-gradient(145deg, #ffffff, #fffdf7 65%, #fff9e9);
+
+    border: 1px solid #d4af37;
+    border-bottom: 6px solid #b8860b;
+    border-radius: 5px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.20),
+        inset 0 0 25px rgba(212, 175, 55, 0.07);
+}
+
+/* DETALLE DE ESQUINA */
+.pagina-mensaje .ribete-esquina {
+    width: 125px;
+    height: 125px;
+    opacity: 0.75;
+}
+
+/* ENCABEZADO */
+.pagina-mensaje .encabezado-hoja {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.pagina-mensaje .contenido-hoja h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 3vw, 37px);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #b8860b;
+    -webkit-text-fill-color: #b8860b;
+    background: none;
+    text-shadow: 0 2px 2px rgba(120, 80, 0, 0.18);
+}
+
+.pagina-mensaje .contenido-hoja h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(20px, 2.4vw, 29px);
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #b51f35;
+    margin: 0;
+}
+
+.pagina-mensaje .frase-hoja {
+    color: #9a7526;
+    font-size: 15px;
+    font-style: italic;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* SEPARADOR DECORATIVO */
+.pagina-mensaje .separador-hoja {
+    width: 145px;
+    height: 3px;
+    margin: 16px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #17365d,
+        #d4af37,
+        #b51f35,
+        transparent
+    );
+}
+
+/* SUBTÍTULO */
+.pagina-mensaje .contenido-hoja h3 {
+    color: #b51f35;
+    font-family: Georgia, serif;
+    font-size: clamp(15px, 1.6vw, 19px);
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    margin: 12px 0 16px;
+}
+
+/* PÁRRAFOS */
+.pagina-mensaje .contenido-hoja p:not(.frase-hoja):not(.despedida-hoja) {
+    color: #354256;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: justify;
+    margin: 11px 0;
+}
+
+.pagina-mensaje .contenido-hoja strong {
+    color: #a77b22;
+    font-weight: 900;
+}
+
+/* DESPEDIDA */
+.pagina-mensaje .contenido-hoja .despedida-hoja {
+    color: #17365d;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    margin: 16px 0 12px;
+}
+
+/* INFORMACIÓN INFERIOR */
+.pagina-mensaje .datos-inferiores {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 0.9fr 1.3fr;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 17px;
+    border-top: 1px solid #e5c36c;
+}
+
+/* LUGAR */
+.pagina-mensaje .lugar-evento {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid #ead9a8;
+    border-radius: 6px;
+    background: #fffaf0;
+    text-align: left;
+}
+
+.pagina-mensaje .icono-lugar {
+    font-size: 25px;
+}
+
+.pagina-mensaje .lugar-evento strong {
+    color: #17365d;
+    font-size: 10px;
+    letter-spacing: 0.4px;
+}
+
+.pagina-mensaje .lugar-evento p {
+    color: #354256 !important;
+    font-size: 12px !important;
+    margin: 5px 0 !important;
+}
+
+.pagina-mensaje .lugar-evento a {
+    color: #a77b22;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* FECHA */
+.pagina-mensaje .fecha-evento {
+    min-width: 0;
+    padding: 10px 5px;
+    border: 1px solid #ead9a8;
+    border-radius: 6px;
+    background: #fffaf0;
+}
+
+.pagina-mensaje .fecha-evento span {
+    color: #8d681e;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.pagina-mensaje .fecha-evento strong {
+    color: #17365d;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    margin-top: 7px;
+}
+
+/* FIRMA */
+.pagina-mensaje .firma-hoja {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid #ead9a8;
+    border-radius: 6px;
+    background: #fffaf0;
+    color: #76521b;
+    font-family: Georgia, serif;
+    font-size: 13px;
+}
+
+.pagina-mensaje .firma-hoja strong {
+    color: #a77b22;
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+/* CONFIRMACIÓN DE ASISTENCIA */
+.pagina-mensaje .asistencia-evento {
+    max-width: none;
+    margin: 0;
+    padding: 11px 10px;
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    background: linear-gradient(145deg, #fffaf0, #fff4d9);
+    text-align: center;
+}
+
+.pagina-mensaje .asistencia-evento > strong {
+    color: #17365d;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+}
+
+.pagina-mensaje .asistencia-evento p {
+    color: #526071 !important;
+    font-size: 11px !important;
+    text-align: center !important;
+    margin: 6px 0 !important;
+}
+
+.pagina-mensaje .asistencia-evento button {
+    padding: 10px 13px;
+    margin-top: 5px;
+    border: 1px solid #b8860b;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #17365d, #24558b);
+    color: white;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.pagina-mensaje .asistencia-evento button:hover {
+    background: linear-gradient(135deg, #d4af37, #f5dc91);
+    color: #17365d;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(184, 134, 11, 0.25);
+}
+
+.pagina-mensaje #mensajeAsistencia {
+    color: #a77b22 !important;
+    font-weight: bold;
+}
+
+/* TABLET */
+@media (max-width: 950px) {
+    .pagina-mensaje .datos-inferiores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* CELULARES */
+@media (max-width: 700px) {
+    .pagina-mensaje {
+        padding: 20px 12px;
+    }
+
+    .pagina-mensaje .hoja-horizontal {
+        padding: 25px 18px;
+    }
+
+    .pagina-mensaje .datos-inferiores {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .pagina-mensaje .contenido-hoja h3 {
+        font-size: 14px;
+    }
+
+    .pagina-mensaje .contenido-hoja p:not(.frase-hoja):not(.despedida-hoja) {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .pagina-mensaje .lugar-evento {
+        justify-content: center;
+    }
+
+    .pagina-mensaje .ribete-esquina {
+        width: 75px;
+        height: 75px;
+    }
+}
+
+
+/* ==========================================
+AJUSTE FINAL: INFORMACIÓN EN UNA SOLA LÍNEA
+   ========================================== */
+
+.pagina-mensaje .hoja-horizontal {
+    padding: 24px 35px;
+    max-width: 1200px;
+}
+
+.pagina-mensaje .contenido-hoja {
+    width: 100%;
+}
+
+.pagina-mensaje .contenido-hoja h1 {
+    font-size: clamp(22px, 2.5vw, 32px);
+}
+
+.pagina-mensaje .contenido-hoja h2 {
+    font-size: clamp(18px, 2vw, 25px);
+}
+
+.pagina-mensaje .contenido-hoja h3 {
+    font-size: 16px;
+    margin: 9px 0;
+}
+
+.pagina-mensaje .contenido-hoja p:not(.frase-hoja):not(.despedida-hoja) {
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 7px 0;
+}
+
+.pagina-mensaje .frase-hoja {
+    font-size: 14px;
+}
+
+.pagina-mensaje .separador-hoja {
+    margin: 9px auto;
+}
+
+/* CUATRO BLOQUES EN UNA SOLA FILA */
+.pagina-mensaje .datos-inferiores {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr 0.85fr 1.35fr;
+    gap: 8px;
+    align-items: stretch;
+    width: 100%;
+    margin-top: 12px;
+    padding-top: 12px;
+}
+
+/* LUGAR */
+.pagina-mensaje .lugar-evento {
+    min-width: 0;
+    padding: 8px 6px;
+    gap: 6px;
+}
+
+.pagina-mensaje .lugar-evento strong {
+    font-size: 9px;
+}
+
+.pagina-mensaje .lugar-evento p {
+    font-size: 11px !important;
+}
+
+.pagina-mensaje .lugar-evento a {
+    font-size: 10px;
+}
+
+/* FECHA */
+.pagina-mensaje .fecha-evento {
+    min-width: 0;
+    padding: 8px 4px;
+}
+
+.pagina-mensaje .fecha-evento span {
+    font-size: 9px;
+}
+
+.pagina-mensaje .fecha-evento strong {
+    font-size: 13px;
+}
+
+/* FIRMA */
+.pagina-mensaje .firma-hoja {
+    min-width: 0;
+    padding: 8px 4px;
+    font-size: 11px;
+}
+
+.pagina-mensaje .firma-hoja strong {
+    font-size: 13px;
+}
+
+/* ASISTENCIA */
+.pagina-mensaje .asistencia-evento {
+    min-width: 0;
+    padding: 8px 5px;
+}
+
+.pagina-mensaje .asistencia-evento > strong {
+    font-size: 9px;
+}
+
+.pagina-mensaje .asistencia-evento p {
+    font-size: 10px !important;
+}
+
+.pagina-mensaje .asistencia-evento button {
+    padding: 8px 9px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+/* PANTALLAS PEQUEÑAS */
+@media (max-width: 700px) {
+    .pagina-mensaje .hoja-horizontal {
+        padding: 20px 14px;
+    }
+
+    .pagina-mensaje .datos-inferiores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pagina-mensaje .contenido-hoja p:not(.frase-hoja):not(.despedida-hoja) {
+        font-size: 12px;
+    }
+}
+
+
+/* CONTENEDORES EN HORIZONTAL */
+.contenedores-evento {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 18px;
+    width: 96%;
+    margin: 18px auto;
+}
+
+.evento-card {
+    flex: 1;
+    min-width: 0;
+    min-height: 155px;
+    padding: 43px 16px 14px;
+    border-radius: 18px;
+}
+
+.evento-titulo {
+    min-height: 36px;
+    width: 85%;
+    font-size: 13px;
+}
+
+.evento-titulo span {
+    font-size: 17px;
+}
+
+.ubicacion-icono {
+    font-size: 35px;
+}
+
+.ubicacion-info p {
+    font-size: 16px;
+    margin: 6px 0;
+}
+
+.ubicacion-info a {
+    font-size: 14px;
+}
+
+.asistencia-contenido > p:first-child {
+    font-size: 15px;
+    margin: 3px 0 12px;
+}
+
+.btn-asistencia {
+    padding: 9px 23px;
+    font-size: 14px;
+}
+
+.agradecimiento {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* EFECTO AL PASAR EL MOUSE */
+.evento-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 0 10px #ffdf00,
+        0 0 24px rgba(255, 193, 7, 0.9),
+        0 8px 22px rgba(120, 75, 0, 0.25);
+}
+
+/* TÍTULOS AZULES */
+.evento-titulo {
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 88%;
+    min-height: 43px;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 8px;
+
+    background: linear-gradient(
+        180deg,
+        #24548d,
+        #062b60,
+        #001b43
+    );
+
+    color: #ffffff;
+    border: 3px solid #e6b52e;
+    border-radius: 30px;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+
+    box-shadow:
+        0 0 7px #ffcf33,
+        0 0 13px rgba(255, 215, 0, 0.8);
+}
+
+.evento-titulo span {
+    color: #ffdf45;
+    font-size: 20px;
+}
+
+/* CONTENIDO DE UBICACIÓN */
+.evento-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    height: 100%;
+}
+
+.ubicacion-icono {
+    font-size: 43px;
+}
+
+.ubicacion-info p {
+    color: #102d5e;
+    font-size: 19px;
+    margin: 8px 0 12px;
+}
+
+.ubicacion-info a {
+    color: #a8730b;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* CONTENIDO DE ASISTENCIA */
+.asistencia-contenido {
+    text-align: center;
+    color: #102d5e;
+}
+
+.asistencia-contenido > p:first-child {
+    font-size: 17px;
+    margin: 3px 0 13px;
+}
+
+/* BOTÓN DE ASISTENCIA */
+.btn-asistencia {
+    padding: 11px 28px;
+
+    background: linear-gradient(
+        180deg,
+        #2861a5,
+        #002b63
+    );
+
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+
+    border: 2px solid #e8b72e;
+    border-radius: 30px;
+
+    box-shadow:
+        0 0 7px #ffd700,
+        0 0 12px rgba(255, 196, 0, 0.6);
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-asistencia:hover {
+    background: linear-gradient(
+        180deg,
+        #d6a52a,
+        #a36b00
+    );
+
+    color: white;
+    transform: scale(1.05);
+}
+
+.agradecimiento {
+    color: #a36b00;
+    font-size: 15px;
+    font-weight: bold;
+    font-style: italic;
+    margin: 12px 0 0;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+@media (max-width: 700px) {
+    .contenedores-evento {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .evento-card {
+        width: 100%;
+        min-height: 155px;
+    }
+
+    .evento-titulo {
+        font-size: 12px;
+    }
+}
+
+
+
+/* IMAGEN DEL BIRRETE */
+.imagen-birrete {
+    position: absolute;
+    top: 30px;
+    left: 35px;
+
+    width: 140px;
+    height: 140px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 10;
+}
+
+.imagen-birrete img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
+}
+
+/* =====================================
+NUEVO DISEÑO DE CUADROS INTERACTIVOS
+===================================== */
+
+.contenedores-evento {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    width: 100%;
+    margin: 25px auto;
+}
+
+/* TARJETAS PRINCIPALES */
+.evento-card {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    min-height: 190px;
+    padding: 55px 22px 20px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #f5f3ff,
+        #ffffff,
+        #e0f7ff
+    );
+
+    border: 2px solid transparent;
+    border-radius: 22px;
+
+    background-image:
+        linear-gradient(135deg, #ffffff, #e9e5ff, #e0faff),
+        linear-gradient(120deg, #00d9ff, #764bff, #e6bd50);
+
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+
+    box-shadow:
+        0 0 12px rgba(0, 217, 255, 0.35),
+        0 0 22px rgba(118, 75, 255, 0.25);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+/* MOVIMIENTO AL PASAR EL MOUSE */
+.evento-card:hover {
+    transform: translateY(-9px) scale(1.015);
+
+    box-shadow:
+        0 0 15px #00d9ff,
+        0 0 30px rgba(118, 75, 255, 0.7),
+        0 12px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* BRILLO ANIMADO */
+.evento-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.75),
+        transparent
+    );
+
+    transform: skewX(-25deg);
+    transition: left 0.8s ease;
+    pointer-events: none;
+}
+
+.evento-card:hover::before {
+    left: 150%;
+}
+
+/* TÍTULOS */
+.evento-titulo {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 88%;
+    min-height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 8px;
+
+    background: linear-gradient(
+        100deg,
+        #11104c,
+        #4231a8,
+        #087caa
+    );
+
+    color: #ffffff;
+    border: 2px solid #65e8ff;
+    border-radius: 30px;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+
+    box-shadow:
+        0 0 10px #00d9ff,
+        0 0 18px rgba(118, 75, 255, 0.5);
+
+    transition: 0.4s;
+}
+
+.evento-card:hover .evento-titulo {
+    box-shadow:
+        0 0 12px #00eaff,
+        0 0 25px #764bff;
+}
+
+.evento-titulo span {
+    color: #ffd966;
+    font-size: 21px;
+}
+
+/* UBICACIÓN */
+.ubicacion-icono {
+    font-size: 48px;
+    filter: drop-shadow(0 0 7px #00cfff);
+    transition: transform 0.4s ease;
+}
+
+.evento-card:hover .ubicacion-icono {
+    transform: scale(1.2) rotate(-8deg);
+}
+
+.ubicacion-info p {
+    color: #17245c;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.ubicacion-info a {
+    color: #5834bd;
+    font-weight: bold;
+    text-decoration: underline;
+    transition: 0.3s;
+}
+
+.ubicacion-info a:hover {
+    color: #008db5;
+    text-shadow: 0 0 8px #00d9ff;
+}
+
+/* ASISTENCIA */
+.asistencia-contenido {
+    text-align: center;
+    color: #18275e;
+}
+
+.asistencia-contenido > p:first-child {
+    font-size: 18px;
+    margin: 5px 0 15px;
+}
+
+/* BOTÓN */
+.btn-asistencia {
+    padding: 13px 32px;
+
+    background: linear-gradient(
+        100deg,
+        #17104f,
+        #4934b8,
+        #007fae
+    );
+
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+
+    border: 2px solid #63e7ff;
+    border-radius: 35px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 10px #00cfff,
+        0 0 20px rgba(90, 70, 220, 0.5);
+
+    transition: all 0.35s ease;
+}
+
+.btn-asistencia:hover {
+    transform: scale(1.09);
+
+    background: linear-gradient(
+        100deg,
+        #008fae,
+        #4934b8,
+        #17104f
+    );
+
+    box-shadow:
+        0 0 15px #00eaff,
+        0 0 30px #764bff;
+}
+
+.btn-asistencia:active {
+    transform: scale(0.95);
+}
+
+/* AGRADECIMIENTO */
+.agradecimiento {
+    color: #6741a5;
+    font-size: 15px;
+    font-weight: bold;
+    font-style: italic;
+    margin-top: 14px;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+@media (max-width: 700px) {
+    .contenedores-evento {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .evento-card {
+        width: 100%;
+    }
+
+    .evento-titulo {
+        font-size: 12px;
+    }
+}
+
+
+/* ==========================================
+    AJUSTE DEFINITIVO DE INVITACIÓN 2026
+    TAMAÑOS PROPORCIONALES Y DISTRIBUCIÓN
+========================================== */
+
+/* PÁGINA DE INVITACIÓN */
+.pagina-mensaje {
+    padding: 18px 38px !important;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* HOJA PRINCIPAL */
+.pagina-mensaje .hoja-horizontal {
+    width: 100%;
+    max-width: 1180px;
+    min-height: 0;
+    margin: 8px auto;
+    padding: 19px 38px !important;
+    flex-shrink: 0;
+    border-radius: 5px;
+}
+
+/* CONTENIDO GENERAL */
+.pagina-mensaje .contenido-hoja {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+/* TÍTULO PRINCIPAL */
+.pagina-mensaje .contenido-hoja h1 {
+    font-size: clamp(21px, 2.5vw, 32px);
+    line-height: 1.15;
+    margin: 2px 0;
+}
+
+/* PROMOCIÓN 2026 */
+.pagina-mensaje .contenido-hoja h2 {
+    font-size: clamp(18px, 2vw, 25px);
+    line-height: 1.2;
+    margin: 3px 0;
+}
+
+/* FRASE */
+.pagina-mensaje .frase-hoja {
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+/* SEPARADOR */
+.pagina-mensaje .separador-hoja {
+    width: 110px;
+    height: 2px;
+    margin: 7px auto;
+}
+
+/* BIENVENIDA */
+.pagina-mensaje .contenido-hoja h3 {
+    font-size: 15px;
+    margin: 7px 0 9px;
+}
+
+/* PÁRRAFOS */
+.pagina-mensaje .contenido-hoja p:not(.frase-hoja):not(.despedida-hoja) {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 6px 0;
+}
+
+/* DESPEDIDA */
+.pagina-mensaje .contenido-hoja .despedida-hoja {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* ==========================================
+   DOS CUADROS EN HORIZONTAL
+========================================== */
+
+.pagina-mensaje .contenedores-evento {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 16px;
+    width: 100%;
+    margin: 13px auto 5px;
+}
+
+/* TARJETAS */
+.pagina-mensaje .evento-card {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 135px;
+    padding: 39px 13px 12px;
+    border-radius: 17px;
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f0edff,
+            #e3f7ff
+        ),
+        linear-gradient(
+            120deg,
+            #00d9ff,
+            #764bff,
+            #e6bd50
+        );
+
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+
+    box-shadow:
+        0 0 8px rgba(0, 217, 255, 0.35),
+        0 0 15px rgba(118, 75, 255, 0.25);
+
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+/* EFECTO INTERACTIVO */
+.pagina-mensaje .evento-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 12px #00d9ff,
+        0 0 22px rgba(118, 75, 255, 0.6);
+}
+
+/* TÍTULOS DE LOS CUADROS */
+.pagina-mensaje .evento-titulo {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 88%;
+    min-height: 34px;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    background: linear-gradient(
+        100deg,
+        #11104c,
+        #4231a8,
+        #087caa
+    );
+
+    color: #ffffff;
+    border: 2px solid #65e8ff;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    box-shadow:
+        0 0 8px #00d9ff,
+        0 0 14px rgba(118, 75, 255, 0.5);
+}
+
+.pagina-mensaje .evento-titulo span {
+    color: #ffd966;
+    font-size: 17px;
+}
+
+/* CONTENIDO DEL LUGAR */
+.pagina-mensaje .evento-contenido {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    height: 100%;
+}
+
+.pagina-mensaje .ubicacion-icono {
+    font-size: 35px;
+}
+
+.pagina-mensaje .ubicacion-info p {
+    color: #17245c;
+    font-size: 15px;
+    margin: 5px 0;
+}
+
+.pagina-mensaje .ubicacion-info a {
+    color: #5834bd;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* CONTENIDO DE ASISTENCIA */
+.pagina-mensaje .asistencia-contenido {
+    text-align: center;
+    color: #18275e;
+}
+
+.pagina-mensaje .asistencia-contenido > p:first-child {
+    font-size: 14px;
+    margin: 3px 0 10px;
+}
+
+/* BOTÓN */
+.pagina-mensaje .btn-asistencia {
+    padding: 9px 20px;
+    font-size: 13px;
+
+    background: linear-gradient(
+        100deg,
+        #17104f,
+        #4934b8,
+        #007fae
+    );
+
+    color: white;
+    border: 2px solid #63e7ff;
+    border-radius: 30px;
+
+    box-shadow:
+        0 0 8px #00cfff,
+        0 0 15px rgba(90, 70, 220, 0.5);
+
+    transition: all 0.3s ease;
+}
+
+.pagina-mensaje .btn-asistencia:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow:
+        0 0 12px #00eaff,
+        0 0 22px #764bff;
+}
+
+/* BOTÓN CONFIRMADO */
+.pagina-mensaje .btn-asistencia.confirmado {
+    background: linear-gradient(
+        100deg,
+        #087caa,
+        #17104f
+    );
+    border-color: #00eaff;
+}
+
+/* AGRADECIMIENTO */
+.pagina-mensaje .agradecimiento {
+    font-size: 12px;
+    margin-top: 8px;
+    color: #6741a5;
+}
+
+/* ==========================================
+BIRRETE Y DECORACIÓN
+========================================== */
+
+.imagen-birrete {
+    width: 115px;
+    height: 95px;
+    top: 35px;
+    left: 25px;
+}
+
+.imagen-birrete img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ==========================================
+ADAPTACIÓN PARA PANTALLAS PEQUEÑAS
+========================================== */
+
+@media (max-width: 700px) {
+
+    .pagina-mensaje {
+        padding: 15px 12px !important;
+    }
+
+    .pagina-mensaje .hoja-horizontal {
+        padding: 25px 15px !important;
+    }
+
+    .pagina-mensaje .contenedores-evento {
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .pagina-mensaje .evento-card {
+        width: 100%;
+        min-height: 145px;
+    }
+
+    .pagina-mensaje .evento-titulo {
+        font-size: 11px;
+    }
+
+    .imagen-birrete {
+        width: 75px;
+        height: 65px;
+        top: 20px;
+        left: 12px;
+    }
+}
+
+
+/* ==========================================
+HOJA DEL PROGRAMA OFICIAL 2026
+========================================== */
+
+.hoja-programa {
+    position: relative;
+    width: 100%;
+    max-width: 1180px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 20px 35px 15px;
+
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #fffdf6,
+        #ffffff
+    );
+
+    border: 2px solid #d4af37;
+    border-radius: 5px;
+
+    box-shadow:
+        0 0 12px rgba(212, 175, 55, 0.25),
+        inset 0 0 20px rgba(212, 175, 55, 0.06);
+
+    color: #17365d;
+    font-family: Arial, sans-serif;
+}
+
+/* ENCABEZADO */
+.encabezado-programa {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.programa-icono {
+    font-size: 27px;
+    margin-bottom: 2px;
+}
+
+.encabezado-programa h1 {
+    color: #17365d;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+    margin: 3px 0;
+    letter-spacing: 2px;
+}
+
+.encabezado-programa h2 {
+    color: #b51f35;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin: 4px 0;
+}
+
+.lema-programa {
+    color: #a77a16;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    margin: 5px 0;
+}
+
+/* LÍNEAS DORADAS */
+.linea-dorada {
+    width: 150px;
+    height: 3px;
+    margin: 10px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d4af37,
+        #f7d978,
+        #d4af37,
+        transparent
+    );
+    border-radius: 10px;
+}
+
+/* DOS COLUMNAS */
+.programa-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* CADA COLUMNA */
+.programa-columna {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+/* BLOQUES */
+.bloque-programa {
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #fffaf0
+    );
+
+    border: 1px solid #e3c66d;
+    border-left: 4px solid #d4af37;
+
+    border-radius: 9px;
+    padding: 11px 13px;
+
+    box-shadow:
+        0 3px 9px rgba(23, 54, 93, 0.07);
+
+    transition: all 0.3s ease;
+}
+
+.bloque-programa:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 14px rgba(212, 175, 55, 0.2);
+}
+
+/* TÍTULOS DE CADA SECCIÓN */
+/* ==========================================
+   CUADROS ELEGANTES - PROGRAMA 2026
+========================================== */
+
+/* DISEÑO GENERAL DE LOS CUATRO CUADROS */
+.bloque-programa {
+    position: relative;
+    overflow: hidden;
+
+    padding: 13px 15px;
+    border-radius: 13px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #fffaf0
+    );
+
+    border: 1px solid #e3c66d;
+
+    border-left: 5px solid #d4af37;
+
+    box-shadow:
+        0 5px 15px rgba(23, 54, 93, 0.10),
+        0 0 10px rgba(212, 175, 55, 0.13);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+/* EFECTO AL PASAR EL MOUSE */
+.bloque-programa:hover {
+    transform: translateY(-5px) scale(1.01);
+
+    box-shadow:
+        0 9px 22px rgba(23, 54, 93, 0.17),
+        0 0 18px rgba(212, 175, 55, 0.28);
+}
+
+/* ENCABEZADOS DE LOS CUADROS */
+.bloque-programa h3 {
+    position: relative;
+
+    padding: 11px 10px;
+    margin: 0 0 12px;
+
+    border-radius: 8px;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+
+    background: linear-gradient(
+        110deg,
+        #17365d,
+        #24558a,
+        #17365d
+    );
+
+    border: 1px solid #d4af37;
+
+    box-shadow:
+        0 3px 9px rgba(23, 54, 93, 0.25),
+        0 0 9px rgba(212, 175, 55, 0.22);
+}
+
+/* NÚMEROS ROMANOS */
+.bloque-programa h3 span {
+    color: #ffd76a;
+    margin-right: 6px;
+    font-size: 15px;
+}
+
+/* LISTAS */
+.bloque-programa ol {
+    padding-left: 27px;
+    margin: 0;
+
+    color: #26364b;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.bloque-programa li {
+    padding-left: 3px;
+    margin-bottom: 5px;
+    transition: color 0.25s ease;
+}
+
+.bloque-programa li::marker {
+    color: #b58a22;
+    font-weight: bold;
+}
+
+.bloque-programa li:hover {
+    color: #17365d;
+}
+
+/* ==========================================
+   I. RECEPCIÓN Y APERTURA
+========================================== */
+
+.programa-columna:first-child
+.bloque-programa:first-child {
+    border-left-color: #17365d;
+}
+
+.programa-columna:first-child
+.bloque-programa:first-child h3 {
+    background: linear-gradient(
+        110deg,
+        #102b4d,
+        #28609b,
+        #102b4d
+    );
+}
+
+/* ==========================================
+   II. CEREMONIA PROTOCOLAR
+========================================== */
+
+.programa-columna:first-child
+.bloque-programa:last-child {
+    border-left-color: #d4af37;
+}
+
+.programa-columna:first-child
+.bloque-programa:last-child h3 {
+    background: linear-gradient(
+        110deg,
+        #8a6416,
+        #d4af37,
+        #8a6416
+    );
+
+    color: #ffffff;
+}
+
+/* ==========================================
+   III. MOMENTO ESPECIAL
+========================================== */
+
+.programa-columna:last-child
+.bloque-programa:first-child {
+    border-left-color: #b51f35;
+}
+
+.programa-columna:last-child
+.bloque-programa:first-child h3 {
+    background: linear-gradient(
+        110deg,
+        #76172a,
+        #bd3048,
+        #76172a
+    );
+}
+
+/* ==========================================
+   IV. CELEBRACIÓN Y FIESTA
+========================================== */
+
+.programa-columna:last-child
+.bloque-programa:last-child {
+    border-left-color: #17365d;
+}
+
+.programa-columna:last-child
+.bloque-programa:last-child h3 {
+    background: linear-gradient(
+        110deg,
+        #102b4d,
+        #24558a,
+        #102b4d
+    );
+}
+
+/* ==========================================
+   EFECTOS DE ILUMINACIÓN
+========================================== */
+
+.bloque-programa h3::after {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 55%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,0.28),
+        transparent
+    );
+
+    transition: left 0.7s ease;
+}
+
+.bloque-programa:hover h3::after {
+    left: 150%;
+}
+
+/* ADAPTACIÓN PARA MÓVILES */
+@media (max-width: 700px) {
+
+    .bloque-programa {
+        padding: 11px;
+    }
+
+    .bloque-programa h3 {
+        font-size: 12px;
+    }
+
+    .bloque-programa ol {
+        font-size: 11px;
+    }
+}
+
+/* LISTAS NUMERADAS */
+.bloque-programa ol {
+    padding-left: 28px;
+    margin: 0;
+
+    color: #26364b;
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* ELEMENTOS DE LA LISTA */
+.bloque-programa li {
+    padding-left: 3px;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+/* NÚMEROS */
+.bloque-programa li::marker {
+    color: #b58a22;
+    font-weight: bold;
+}
+
+/* PIE DE PÁGINA */
+.pie-programa {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.pie-programa .linea-dorada {
+    width: 190px;
+    margin: 8px auto;
+}
+
+.pie-programa p {
+    color: #17365d;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 5px 0;
+}
+
+.pie-programa small {
+    color: #a77a16;
+    font-size: 10px;
+    font-style: italic;
+}
+
+/* ==========================================
+AJUSTE PARA PANTALLAS PEQUEÑAS
+========================================== */
+
+@media (max-width: 700px) {
+
+    .hoja-programa {
+        padding: 18px 12px;
+    }
+
+    .programa-columnas {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .encabezado-programa h1 {
+        font-size: 21px;
+    }
+
+    .encabezado-programa h2 {
+        font-size: 17px;
+    }
+
+    .bloque-programa h3 {
+        font-size: 12px;
+    }
+
+    .bloque-programa ol {
+        font-size: 12px;
+    }
+}
+
+
+/* ==========================================
+FONDO PREMIUM - PROGRAMA OFICIAL 2026
+========================================== */
+
+.hoja-programa {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(212, 175, 55, 0.20),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(181, 31, 53, 0.09),
+            transparent 32%
+        ),
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(23, 54, 93, 0.12),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #fffdf4 0%,
+            #fff8e7 35%,
+            #ffffff 65%,
+            #fff9ec 100%
+        );
+
+    border: 2px solid #d4af37;
+    border-radius: 8px;
+
+    box-shadow:
+        0 0 8px rgba(212, 175, 55, 0.45),
+        0 0 25px rgba(212, 175, 55, 0.18),
+        inset 0 0 35px rgba(255, 255, 255, 0.8);
+}
+
+/* BRILLO DECORATIVO DEL FONDO */
+.hoja-programa::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 5% 50%,
+            rgba(212, 175, 55, 0.13),
+            transparent 20%
+        ),
+        radial-gradient(
+            circle at 95% 50%,
+            rgba(23, 54, 93, 0.09),
+            transparent 22%
+        ),
+        repeating-linear-gradient(
+            135deg,
+            transparent 0px,
+            transparent 35px,
+            rgba(212, 175, 55, 0.025) 36px,
+            transparent 38px
+        );
+}
+
+/* ADORNOS DORADOS EN LAS ESQUINAS */
+.hoja-programa::after {
+    content: "✦";
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    z-index: -1;
+
+    color: rgba(212, 175, 55, 0.30);
+    font-size: 65px;
+    pointer-events: none;
+
+    text-shadow:
+        0 0 15px rgba(212, 175, 55, 0.25);
+}
+
+/* MANTENER EL CONTENIDO ENCIMA DEL FONDO */
+.hoja-programa > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* MEJORAR LOS BLOQUES DEL PROGRAMA */
+.bloque-programa {
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.98),
+        rgba(255,250,235,0.95)
+    );
+
+    border: 1px solid rgba(212, 175, 55, 0.85);
+
+    box-shadow:
+        0 4px 12px rgba(23, 54, 93, 0.08),
+        0 0 8px rgba(212, 175, 55, 0.10);
+}
+
+
+/* ==========================================
+    PÁGINA 4 - GALERÍA DE GRADUACIÓN
+========================================== */
+
+.pagina-graduacion {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(circle at 50% 45%,
+        #fff8df,
+        transparent 65%),
+        linear-gradient(135deg,
+        #fffdf5,
+        #f8efd9,
+        #ffffff);
+
+    padding: 15px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor-recuerdo {
+    position: relative;
+    z-index: 3;
+
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+
+    text-align: center;
+}
+
+/* TÍTULO */
+
+.titulo-recuerdo {
+    color: #17365D;
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 3vw, 35px);
+    font-weight: bold;
+
+    text-shadow: 0 2px 5px #d4af3760;
+}
+
+.subtitulo-recuerdo {
+    color: #B51F35;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 15px;
+}
+
+.destellos-separador {
+    color: #D4AF37;
+    font-size: 24px;
+    margin: 5px;
+}
+
+.mensaje-recuerdo {
+    color: #17365D;
+    font-size: 14px;
+    margin: 8px auto 15px;
+}
+
+/* MARCO DE LA FOTOGRAFÍA */
+
+.marco-fotografia {
+    position: relative;
+
+    width: min(390px, 85%);
+    margin: 15px auto 20px;
+    padding: 9px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #f8e7a0,
+        #b8860b,
+        #fff1a8,
+        #d4af37,
+        #a77a16
+    );
+
+    box-shadow:
+        0 0 12px #d4af37,
+        0 0 28px #d4af3790,
+        0 0 50px #f5d76e60;
+
+    animation: brilloMarco 3s ease-in-out infinite;
+}
+
+.foto-graduacion {
+    display: block;
+    width: 100%;
+
+    max-height: 340px;
+    object-fit: contain;
+
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+/* ILUMINACIÓN DEL MARCO */
+
+@keyframes brilloMarco {
+    0%, 100% {
+        box-shadow:
+            0 0 10px #d4af37,
+            0 0 20px #d4af3770;
+    }
+
+    50% {
+        box-shadow:
+            0 0 18px #ffd700,
+            0 0 40px #d4af37,
+            0 0 55px #f5d76e80;
+    }
+}
+
+/* ETIQUETA DE FOTOGRAFÍA */
+
+.etiqueta-foto {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        90deg,
+        #17365D,
+        #24558a,
+        #17365D
+    );
+
+    color: #ffffff;
+    padding: 8px 25px;
+    border-radius: 30px;
+
+    border: 1px solid #d4af37;
+    font-weight: bold;
+    font-size: 13px;
+
+    box-shadow: 0 0 12px #d4af37;
+}
+
+/* FRASE */
+
+.frase-graduacion {
+    color: #A77A16;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    margin: 15px;
+}
+
+/* ==========================================
+   REPRODUCTOR MUSICAL
+========================================== */
+
+.reproductor-musical {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    max-width: 470px;
+    margin: 15px auto;
+
+    padding: 12px 18px;
+
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+
+    background: linear-gradient(
+        120deg,
+        #17365D,
+        #24558a
+    );
+
+    box-shadow:
+        0 0 12px #d4af37,
+        0 5px 15px #17365d40;
+}
+
+.icono-musica {
+    color: #ffd76a;
+    font-size: 35px;
+    animation: notaMusical 1s infinite alternate;
+}
+
+@keyframes notaMusical {
+    from { transform: translateY(0); }
+    to { transform: translateY(-5px); }
+}
+
+.informacion-musica {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    color: white;
+    gap: 4px;
+}
+
+.informacion-musica span {
+    color: #ffe5a0;
+    font-size: 11px;
+}
+
+.boton-musica {
+    border: 1px solid #ffd76a;
+    border-radius: 25px;
+
+    padding: 10px 17px;
+
+    background: linear-gradient(
+        135deg,
+        #d4af37,
+        #f8df91
+    );
+
+    color: #17365D;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.boton-musica:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px #ffd700;
+}
+
+/* VIDEO */
+
+.video-musical {
+    display: none;
+    max-width: 480px;
+    margin: 12px auto;
+}
+
+.video-musical.activo {
+    display: block;
+}
+
+.video-musical iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 3px solid #d4af37;
+    border-radius: 12px;
+}
+
+/* ==========================================
+   CHISPAS DORADAS
+========================================== */
+
+.particulas-graduacion {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.chispa {
+    position: absolute;
+    bottom: -15px;
+
+    color: #d4af37;
+    font-size: 13px;
+
+    opacity: 0;
+
+    text-shadow:
+        0 0 6px #ffd700,
+        0 0 15px #d4af37;
+
+    animation: subirChispa linear infinite;
+}
+
+@keyframes subirChispa {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-700px) rotate(360deg) scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* MÓVILES */
+
+@media(max-width: 600px) {
+
+    .pagina-graduacion {
+        padding: 10px;
+    }
+
+    .marco-fotografia {
+        width: 85%;
+    }
+
+    .foto-graduacion {
+        max-height: 260px;
+    }
+
+    .reproductor-musical {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .boton-musica {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+}
+
+
+/* ==========================================
+    PÁGINA 4 - GRADUACIÓN 2026
+    CSS ORDENADO Y SIN REPETICIONES
+========================================== */
+
+/* ==========================================
+    DISTRIBUCIÓN GENERAL
+========================================== */
+
+.pagina-graduacion {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+
+    box-sizing: border-box;
+    margin: 0;
+    padding: 30px 35px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            #fff8df,
+            transparent 65%
+        ),
+        linear-gradient(
+            135deg,
+            #fffdf5,
+            #f8efd9,
+            #ffffff
+        );
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.pagina-graduacion .contenedor-recuerdo {
+    width: 100%;
+    max-width: 1250px;
+    min-height: 100%;
+
+    margin: 0 auto;
+    padding: 35px 25px 25px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+/* ==========================================
+    ENCABEZADO
+========================================== */
+
+.encabezado-recuerdo {
+    width: 100%;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.titulo-recuerdo {
+    margin: 0 0 12px;
+
+    color: #173b63;
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: bold;
+}
+
+.subtitulo-recuerdo {
+    margin: 10px 0;
+
+    color: #c51d36;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.destellos-separador {
+    width: 180px;
+    height: 3px;
+
+    margin: 15px auto;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #d6a928,
+        transparent
+    );
+}
+
+.mensaje-recuerdo {
+    margin: 12px 0;
+
+    color: #173b63;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+    ZONA DE FOTOGRAFÍAS
+========================================== */
+
+.zona-fotografia {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 20px auto 30px;
+}
+
+
+/* ==========================================
+    GALERÍA DE TRES FOTOGRAFÍAS
+========================================== */
+
+.galeria-graduacion {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(3, 300px);
+
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+
+    margin: 0 auto;
+}
+
+
+/* ==========================================
+    TARJETAS DE FOTOGRAFÍAS
+========================================== */
+
+.tarjeta-foto {
+    width: 300px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ==========================================
+    MARCOS DE FOTOGRAFÍAS
+========================================== */
+
+.marco-foto {
+    width: 300px;
+    height: 320px;
+
+    padding: 7px;
+    box-sizing: border-box;
+
+    background: white;
+    border: 5px solid #173b63;
+    border-radius: 20px;
+
+    box-shadow: 0 5px 25px rgba(23, 59, 99, 0.35);
+
+    overflow: hidden;
+}
+
+.marco-foto img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+/* ==========================================
+    ETIQUETAS DE FOTOGRAFÍAS
+========================================== */
+
+.etiqueta-foto {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    margin-top: -22px;
+    padding: 10px 5px;
+
+    box-sizing: border-box;
+
+    color: #ffffff;
+    background: #17365d;
+
+    border: 2px solid #d6a928;
+    border-radius: 30px;
+
+    box-shadow: 0 3px 10px rgba(23, 54, 93, 0.25);
+
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.descripcion-foto {
+    margin: 12px 0 0;
+
+    color: #173b63;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* ==========================================
+    CONTROLES INFERIORES
+========================================== */
+
+.controles-laterales {
+    width: 100%;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+
+    margin: 20px auto 10px;
+}
+
+.controles-laterales .boton-principal {
+    min-width: 380px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 16px 35px;
+
+    border-radius: 40px;
+
+    white-space: normal;
+}
+
+
+/* ==========================================
+    REPRODUCTOR MUSICAL
+========================================== */
+
+.reproductor-musical {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 9px;
+
+    box-sizing: border-box;
+    margin: 0;
+    padding: 20px 12px;
+
+    background: linear-gradient(
+        145deg,
+        #102b4d,
+        #24558a,
+        #17365d
+    );
+
+    border: 2px solid #d4af37;
+    border-radius: 15px;
+
+    box-shadow:
+        0 0 12px #d4af3780,
+        0 5px 15px #17365d40;
+
+    color: white;
+}
+
+.reproductor-musical strong {
+    color: #ffd76a;
+    font-size: 16px;
+}
+
+.reproductor-musical span {
+    color: #ffffff;
+    font-size: 11px;
+    text-align: center;
+}
+
+.icono-musica {
+    color: #ffd76a;
+    font-size: 35px;
+}
+
+#estadoMusica {
+    color: #ffe7a5;
+    font-size: 10px;
+    text-align: center;
+}
+
+
+/* ==========================================
+    VIDEO MUSICAL
+========================================== */
+
+.video-musical {
+    display: none;
+
+    max-width: 450px;
+    margin: 12px auto;
+}
+
+.video-musical.activo {
+    display: block;
+}
+
+.video-musical iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    border: 2px solid #d4af37;
+    border-radius: 12px;
+}
+
+
+/* ==========================================
+    MARCOS AZUL NOCHE ILUMINADOS
+========================================== */
+
+.marco-fotografia {
+    flex: 0 1 390px;
+
+    width: 390px;
+    margin: 0;
+    padding: 9px;
+
+    box-sizing: border-box;
+
+    border: 2px solid #17365d;
+
+    background: linear-gradient(
+        135deg,
+        #102b4d,
+        #24558a,
+        #17365d,
+        #102b4d
+    );
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 0 8px rgba(36, 85, 138, 0.65),
+        0 0 18px rgba(23, 54, 93, 0.55),
+        0 0 30px rgba(36, 85, 138, 0.30),
+        inset 0 0 10px rgba(255, 255, 255, 0.15);
+
+    animation: brilloAzul 2.5s ease-in-out infinite;
+
+    transition: transform 0.3s ease;
+}
+
+.marco-fotografia:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 18px #438ed5,
+        0 0 35px rgba(36, 105, 180, 0.75);
+}
+
+.foto-graduacion {
+    display: block;
+
+    width: 100%;
+    height: 260px;
+
+    object-fit: cover;
+
+    border: 2px solid #fffdf7;
+    border-radius: 8px;
+}
+
+
+/* ==========================================
+    ANIMACIÓN DE ILUMINACIÓN AZUL
+========================================== */
+
+@keyframes brilloAzul {
+    0%,
+    100% {
+        box-shadow:
+            0 0 8px rgba(36, 85, 138, 0.55),
+            0 0 18px rgba(23, 54, 93, 0.45),
+            0 0 28px rgba(36, 85, 138, 0.25);
+    }
+
+    50% {
+        box-shadow:
+            0 0 14px rgba(65, 145, 220, 0.85),
+            0 0 28px rgba(36, 105, 180, 0.75),
+            0 0 42px rgba(36, 85, 138, 0.50);
+    }
+}
+
+
+/* ==========================================
+    NAVEGACIÓN
+========================================== */
+
+/* Oculta al inicio */
+
+.navegacion {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+}
+
+/* Mostrar al llegar a la última página */
+
+.navegacion.mostrar-navegacion {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* ==========================================
+    RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .galeria-graduacion {
+        grid-template-columns: repeat(2, 280px);
+        gap: 25px;
+    }
+
+    .tarjeta-foto,
+    .marco-foto {
+        width: 280px;
+    }
+
+    .marco-foto {
+        height: 300px;
+    }
+}
+
+
+/* ==========================================
+    RESPONSIVE - CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+
+    .pagina-graduacion {
+        padding: 15px;
+    }
+
+    .pagina-graduacion .contenedor-recuerdo {
+        padding: 25px 12px;
+    }
+
+    .zona-fotografia {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .marco-fotografia {
+        width: 85%;
+        flex-basis: auto;
+    }
+
+    .galeria-graduacion {
+        grid-template-columns: 280px;
+        gap: 20px;
+    }
+
+    .marco-foto {
+        width: 280px;
+        height: 300px;
+    }
+
+    .foto-graduacion {
+        height: 250px;
+    }
+
+    .titulo-recuerdo {
+        font-size: 28px;
+    }
+
+    .subtitulo-recuerdo {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .controles-laterales {
+        flex-direction: column;
+    }
+
+    .controles-laterales .boton-principal {
+        min-width: 0;
+        width: 90%;
+        padding: 13px 10px;
+    }
+}
+
+
+/* ==========================================
+RESPONSIVE - CELULARES PEQUEÑOS
+========================================== */
+
+@media (max-width: 400px) {
+
+    .galeria-graduacion {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tarjeta-foto,
+    .marco-foto {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .marco-foto {
+        height: 280px;
+    }
+
+    .titulo-recuerdo {
+        font-size: 25px;
+    }
+}
+
+/* ==========================================
+    GALERÍA DE GRADUACIÓN - 3 FOTOS
+    AJUSTADO A TU HTML REAL
+========================================== */
+
+.pagina-graduacion .zona-fotografia {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+}
+
+/* CONTENEDOR DE LAS 3 FOTOS */
+
+.pagina-graduacion .galeria-graduacion {
+    width: 100%;
+    max-width: 1000px;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+    justify-content: center;
+    align-items: start;
+
+    margin: 0 auto;
+}
+
+/* FOTOS LATERALES Y CENTRAL */
+
+.pagina-graduacion .foto-lateral,
+.pagina-graduacion .foto-central {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    box-sizing: border-box;
+}
+
+/* IMÁGENES */
+
+.pagina-graduacion .foto-lateral img,
+.pagina-graduacion .foto-central img {
+    display: block;
+
+    width: 100%;
+    height: 260px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: 5px solid #17365d;
+    border-radius: 15px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 0 10px rgba(36, 85, 138, 0.5),
+        0 5px 15px rgba(23, 54, 93, 0.25);
+}
+
+/* ETIQUETAS LATERALES */
+
+.pagina-graduacion .foto-lateral .etiqueta-foto {
+    width: 95%;
+
+    margin-top: -15px;
+    padding: 10px 5px;
+
+    position: relative;
+    z-index: 2;
+
+    box-sizing: border-box;
+
+    background: #17365d;
+    color: white;
+
+    border: 2px solid #d4af37;
+    border-radius: 25px;
+
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* ETIQUETA FOTO CENTRAL */
+
+.pagina-graduacion .foto-central span {
+    display: block;
+
+    width: 95%;
+    margin-top: -15px;
+    padding: 10px 5px;
+
+    position: relative;
+    z-index: 2;
+
+    box-sizing: border-box;
+
+    background: #17365d;
+    color: #ffffff;
+
+    border: 2px solid #d4af37;
+    border-radius: 25px;
+
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.pagina-graduacion .foto-lateral img,
+.pagina-graduacion .foto-central img {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pagina-graduacion .foto-lateral img:hover,
+.pagina-graduacion .foto-central img:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 18px rgba(65, 145, 220, 0.8),
+        0 0 30px rgba(36, 105, 180, 0.5);
+}
+
+
+/* ==========================================
+    TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    .pagina-graduacion .galeria-graduacion {
+        max-width: 750px;
+        gap: 15px;
+    }
+
+    .pagina-graduacion .foto-lateral img,
+    .pagina-graduacion .foto-central img {
+        height: 220px;
+    }
+}
+
+
+/* ==========================================
+    CELULAR
+========================================== */
+
+@media (max-width: 650px) {
+
+    .pagina-graduacion .galeria-graduacion {
+        grid-template-columns: minmax(0, 1fr);
+
+        width: 100%;
+        max-width: 350px;
+
+        gap: 25px;
+    }
+
+    .pagina-graduacion .foto-lateral img,
+    .pagina-graduacion .foto-central img {
+        height: 260px;
+    }
+
+    .pagina-graduacion .foto-lateral .etiqueta-foto,
+    .pagina-graduacion .foto-central span {
+        font-size: 13px;
+    }
+}
+
+
+/* ==========================================
+    AJUSTES FINALES DE GRADUACIÓN
+========================================== */
+
+/* 1. BAJAR UN POCO EL TÍTULO */
+
+.pagina-graduacion .titulo-recuerdo {
+    margin-top: 25px !important;
+    margin-bottom: 12px !important;
+}
+
+/* 2. GALERÍA: CENTRO MÁS ANCHO */
+
+.pagina-graduacion .galeria-graduacion {
+    display: grid !important;
+    grid-template-columns: 280px 420px 280px !important;
+
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 20px !important;
+
+    max-width: 1050px !important;
+    width: 100% !important;
+    margin: 20px auto !important;
+}
+
+/* FOTOS LATERALES */
+
+.pagina-graduacion .foto-lateral {
+    width: 280px !important;
+}
+
+/* FOTO CENTRAL MÁS ANCHA */
+
+.pagina-graduacion .foto-central {
+    width: 420px !important;
+}
+
+/* IMÁGENES LATERALES */
+
+.pagina-graduacion .foto-lateral img {
+    width: 100% !important;
+    height: 300px !important;
+    object-fit: cover !important;
+}
+
+/* FOTO CENTRAL: MOSTRAR A TODOS LOS ESTUDIANTES */
+
+.pagina-graduacion .foto-central img {
+    width: 100% !important;
+    height: 300px !important;
+
+    object-fit: contain !important;
+    object-position: center !important;
+
+    background: #fffdf5 !important;
+}
+
+/* ==========================================
+    3. ETIQUETAS MÁS ELEGANTES Y LLAMATIVAS
+========================================== */
+
+.pagina-graduacion .foto-lateral .etiqueta-foto,
+.pagina-graduacion .foto-central span {
+
+    width: 94% !important;
+
+    margin-top: -18px !important;
+    padding: 12px 10px !important;
+
+    position: relative !important;
+    z-index: 3 !important;
+
+    box-sizing: border-box !important;
+
+    background: linear-gradient(
+        135deg,
+        #FFD700,
+        #EFB810,
+        #D4AF37
+    ) !important;
+
+    color: #fffdf5 !important;
+
+    border: 2px solid #f4d36b !important;
+    border-radius: 12px !important;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 0.25) !important;
+
+    font-size: 13px !important;
+    font-weight: bold !important;
+    text-align: center !important;
+    letter-spacing: 0.5px !important;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* EFECTO DE LAS ETIQUETAS */
+
+.pagina-graduacion .foto-lateral .etiqueta-foto:hover,
+.pagina-graduacion .foto-central span:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 6px 18px rgba(212, 175, 55, 0.4),
+        0 0 12px rgba(212, 175, 55, 0.25) !important;
+}
+
+/* ==========================================
+    4. BOTÓN VOLVER AL INICIO PEQUEÑO
+========================================== */
+
+.pagina-graduacion .controles-laterales {
+    width: auto !important;
+    max-width: fit-content !important;
+
+    display: flex !important;
+    justify-content: center !important;
+
+    margin: 20px auto !important;
+}
+
+.pagina-graduacion .controles-laterales .boton-principal {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: fit-content !important;
+
+    padding: 12px 28px !important;
+    margin: 0 auto !important;
+
+    border-radius: 30px !important;
+
+    font-size: 14px !important;
+}
+
+/* ==========================================
+    TABLET
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .pagina-graduacion .galeria-graduacion {
+        grid-template-columns: 220px 340px 220px !important;
+        gap: 15px !important;
+    }
+
+    .pagina-graduacion .foto-lateral {
+        width: 220px !important;
+    }
+
+    .pagina-graduacion .foto-central {
+        width: 340px !important;
+    }
+}
+
+/* ==========================================
+    CELULAR
+========================================== */
+
+@media (max-width: 750px) {
+
+    .pagina-graduacion .galeria-graduacion {
+        grid-template-columns: minmax(0, 1fr) !important;
+        max-width: 350px !important;
+        gap: 25px !important;
+    }
+
+    .pagina-graduacion .foto-lateral,
+    .pagina-graduacion .foto-central {
+        width: 100% !important;
+        max-width: 350px !important;
+    }
+
+    .pagina-graduacion .foto-lateral img,
+    .pagina-graduacion .foto-central img {
+        height: 260px !important;
+    }
+
+    .pagina-graduacion .titulo-recuerdo {
+        margin-top: 18px !important;
+    }
+
+    .pagina-graduacion .controles-laterales .boton-principal {
+        padding: 10px 22px !important;
+        font-size: 13px !important;
+    }
+}
+
+/* ==========================================
+    DISTRIBUCIÓN FINAL - PÁGINA GRADUACIÓN
+========================================== */
+
+.pagina-graduacion {
+    padding: 20px 25px !important;
+    overflow-y: auto !important;
+}
+
+.pagina-graduacion .contenedor-recuerdo {
+    min-height: 100%;
+    padding: 35px 15px 20px !important;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ENCABEZADO COMPLETO */
+
+.pagina-graduacion .encabezado-recuerdo {
+    width: 100%;
+    margin: 12px auto 20px !important;
+    text-align: center;
+}
+
+.pagina-graduacion .titulo-recuerdo {
+    margin: 0 0 10px !important;
+    text-align: center;
+}
+
+.pagina-graduacion .subtitulo-recuerdo {
+    margin: 8px auto !important;
+    text-align: center;
+}
+
+.pagina-graduacion .destellos-separador {
+    margin: 12px auto !important;
+}
+
+.pagina-graduacion .mensaje-recuerdo {
+    margin: 10px auto 15px !important;
+    text-align: center;
+}
+
+/* LAS TRES FOTOGRAFÍAS */
+
+.pagina-graduacion .galeria-graduacion {
+    display: grid !important;
+    grid-template-columns: 280px 380px 280px !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 18px !important;
+
+    width: 100%;
+    max-width: 1000px;
+    margin: 15px auto !important;
+}
+
+.pagina-graduacion .foto-lateral {
+    width: 100% !important;
+}
+
+.pagina-graduacion .foto-central {
+    width: 100% !important;
+}
+
+.pagina-graduacion .foto-lateral img,
+.pagina-graduacion .foto-central img {
+    width: 100% !important;
+    height: 270px !important;
+    box-sizing: border-box;
+}
+
+.pagina-graduacion .foto-lateral img {
+    object-fit: cover !important;
+}
+
+.pagina-graduacion .foto-central img {
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+/* BOTÓN VOLVER AL INICIO */
+
+.pagina-graduacion .controles-laterales {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    margin: 15px auto 0 !important;
+}
+
+.pagina-graduacion .controles-laterales .boton-principal {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 250px !important;
+
+    padding: 10px 25px !important;
+    margin: 0 auto !important;
+
+    border-radius: 30px !important;
+    font-size: 13px !important;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+    .pagina-graduacion .galeria-graduacion {
+        grid-template-columns: 220px 300px 220px !important;
+        gap: 12px !important;
+    }
+}
+
+/* CELULAR */
+
+@media (max-width: 750px) {
+    .pagina-graduacion .contenedor-recuerdo {
+        justify-content: flex-start;
+        padding: 25px 12px !important;
+    }
+
+    .pagina-graduacion .galeria-graduacion {
+        grid-template-columns: minmax(0, 1fr) !important;
+        max-width: 350px;
+    }
+
+    .pagina-graduacion .foto-lateral,
+    .pagina-graduacion .foto-central {
+        width: 100% !important;
+    }
+
+    .pagina-graduacion .foto-lateral img,
+    .pagina-graduacion .foto-central img {
+        height: 250px !important;
+    }
+}
+
+/* SUBIR LAS TRES FOTOGRAFÍAS */
+
+.pagina-graduacion .galeria-graduacion {
+    transform: translateY(-20px);
+}
+
+/* SUBIR TAMBIÉN EL ESPACIO DE LA GALERÍA */
+
+.pagina-graduacion .zona-fotografia {
+    margin-top: 5px !important;
+    margin-bottom: 10px !important;
+}
+
+/* OCULTAR BOTÓN VOLVER AL INICIO */
+
+.pagina-graduacion .controles-laterales {
+    display: none !important;
+}
+
+/* ==================================
+    FOTOGRAFÍAS INTERACTIVAS
+================================== */
+
+.foto-clickeable {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.foto-clickeable:hover {
+    transform: translateY(-6px) scale(1.02);
+}
+
+/* ELIMINAR ETIQUETAS INFERIORES */
+
+.foto-lateral .etiqueta-foto,
+.foto-central span {
+    display: none !important;
+}
+
+/* ==================================
+    VENTANA EMERGENTE
+================================== */
+
+.ventana-foto {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(5, 17, 35, 0.88);
+
+    backdrop-filter: blur(8px);
+}
+
+.ventana-foto.activa {
+    display: flex;
+    animation: aparecerVentana 0.35s ease;
+}
+
+/* CONTENIDO */
+
+.contenido-ventana {
+    position: relative;
+
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 30px 25px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        #fffdf5,
+        #f8efd9,
+        #ffffff
+    );
+
+    border: 3px solid #d4af37;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 20px rgba(212, 175, 55, 0.45),
+        0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* NOMBRE ARRIBA */
+
+.contenido-ventana h2 {
+    margin: 5px 35px 22px;
+
+    color: #17365d;
+
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+
+    text-align: center;
+}
+
+/* FOTOGRAFÍA AMPLIADA */
+
+.imagen-ampliada {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==========================================
+    FOTOGRAFÍA CON BORDE CELESTE ILUMINADO
+========================================== */
+
+.imagen-ampliada img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 65vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    border: 4px solid #00CFFF;
+    border-radius: 15px;
+
+    box-shadow:
+        0 0 10px #00CFFF,
+        0 0 22px rgba(0, 207, 255, 0.8),
+        0 0 40px rgba(0, 191, 255, 0.5);
+
+    animation: brilloCeleste 2s ease-in-out infinite alternate;
+}
+
+/* ANIMACIÓN CELESTE */
+
+@keyframes brilloCeleste {
+    from {
+        box-shadow:
+            0 0 8px #00BFFF,
+            0 0 18px rgba(0, 191, 255, 0.5);
+    }
+
+    to {
+        box-shadow:
+            0 0 15px #00E5FF,
+            0 0 30px #00BFFF,
+            0 0 45px rgba(0, 229, 255, 0.8);
+    }
+}
+
+/* MENSAJE INFERIOR */
+
+.mensaje-ventana {
+    margin: 20px 0 0;
+
+    color: #17365d;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* BOTÓN CERRAR */
+
+.cerrar-ventana {
+    position: absolute;
+
+    top: 10px;
+    right: 15px;
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #17365d;
+    color: white;
+
+    font-size: 27px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.cerrar-ventana:hover {
+    background: #c51d36;
+    transform: rotate(90deg);
+}
+
+/* ANIMACIÓN */
+
+@keyframes aparecerVentana {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .contenido-ventana {
+        padding: 35px 12px 20px;
+        border-radius: 16px;
+    }
+
+    .contenido-ventana h2 {
+        font-size: 19px;
+    }
+
+    .imagen-ampliada img {
+        max-height: 60vh;
+    }
+}
+
+/* CAPA QUE TAPA LAS FOTOGRAFÍAS */
+.foto-clickeable {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.foto-tapada {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    background: linear-gradient(135deg, #14213d, #245b91);
+    border-radius: inherit;
+    transition: opacity 0.3s ease;
+}
+
+.foto-clickeable:hover .foto-tapada {
+    background: linear-gradient(135deg, #203c68, #367bb5);
+}
+
+/* CUADROS CON BORDE DORADO ANIMADO */
+.cuadro-descubrimiento {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(135deg, #a97808, #f8df83, #c99a16);
+    color: #EFB810;
+    border: 2px solid #f9df83;
+    border-radius: 8px;
+    box-shadow:
+        0 0 12px #d4af37,
+        0 0 25px rgba(255, 200, 40, 0.7),
+        0 0 45px rgba(255, 215, 80, 0.4);
+}
+
+/* LUZ GIRATORIA ALREDEDOR DEL CUADRO */
+.cuadro-descubrimiento::before {
+    content: "";
+    position: absolute;
+    inset: -100%;
+    z-index: -1;
+    background: conic-gradient(
+        transparent 0deg,
+        transparent 260deg,
+        #fff7bd 290deg,
+        #ffd700 315deg,
+        #ffffff 330deg,
+        transparent 350deg
+    );
+    animation: giroDorado 3s linear infinite;
+}
+
+/* INTERIOR DEL CUADRO */
+.cuadro-descubrimiento::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    z-index: -1;
+    background: linear-gradient(135deg, #d4af37, #f9e7a0, #c99a16);
+    border-radius: 6px;
+}
+
+/* ANIMACIÓN GIRATORIA */
+@keyframes giroDorado {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ILUMINACIÓN QUE LATE */
+.cuadro-descubrimiento {
+    animation: brilloDorado 2s ease-in-out infinite alternate;
+}
+
+@keyframes brilloDorado {
+    from {
+        box-shadow: 0 0 10px #d4af37,
+                    0 0 20px rgba(255, 215, 0, 0.4);
+    }
+    to {
+        box-shadow: 0 0 18px #ffd700,
+                    0 0 35px rgba(255, 215, 0, 0.9),
+                    0 0 55px rgba(255, 215, 0, 0.5);
+    }
+}
+
+/* ==========================================
+    CUADROS DE DESCUBRIMIENTO DORADOS
+    Aplicado a las clases reales de la galería
+========================================== */
+
+.pagina-graduacion .foto-clickeable {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 18px;
+    cursor: pointer;
+    box-shadow:
+        0 0 12px rgba(212, 175, 55, 0.72),
+        0 0 28px rgba(255, 215, 0, 0.34);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pagina-graduacion .foto-clickeable:hover {
+    transform: translateY(-5px) scale(1.015);
+    box-shadow:
+        0 0 18px rgba(255, 215, 0, 0.95),
+        0 0 38px rgba(212, 175, 55, 0.68),
+        0 0 58px rgba(255, 215, 0, 0.34);
+}
+
+/* CAPA "TOCAR AQUÍ" EN DORADO */
+.pagina-graduacion .foto-tapada {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+    box-sizing: border-box;
+
+    color: #FFD700;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    /* Fondo negro con reflejos dorados */
+    background: linear-gradient(
+        135deg,
+        #000000,
+        #D4AF37,
+        #000000
+    );
+
+    border: 3px solid #FFD700;
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 10px #FFD700,
+        0 0 20px #D4AF37,
+        0 0 35px rgba(255, 215, 0, 0.7),
+        inset 0 0 15px rgba(212, 175, 55, 0.5);
+
+    animation: brilloCapaDorada 2s ease-in-out infinite alternate;
+}
+
+/* ILUMINACIÓN ANIMADA */
+@keyframes brilloCapaDorada {
+    from {
+        box-shadow:
+            0 0 8px #D4AF37,
+            0 0 15px rgba(212, 175, 55, 0.6);
+    }
+
+    to {
+        box-shadow:
+            0 0 15px #FFD700,
+            0 0 30px #D4AF37,
+            0 0 45px rgba(255, 215, 0, 0.8);
+    }
+}
+
+/* BRILLO DORADO ANIMADO */
+.pagina-graduacion .foto-tapada::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border: 2px solid #FFD700;
+    border-radius: 18px;
+    box-shadow: 0 0 18px #FFD700;
+    pointer-events: none;
+}
+
+/* FONDO INTERIOR NEGRO Y DORADO */
+.pagina-graduacion .foto-tapada::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    z-index: -1;
+    border-radius: 12px;
+    background: linear-gradient(
+        135deg,
+        #000000,
+        #302000,
+        #000000
+    );
+}
+
+/* ANIMACIÓN DE ILUMINACIÓN */
+@keyframes brilloDorado {
+    from {
+        box-shadow:
+            0 0 8px #D4AF37,
+            0 0 15px rgba(212, 175, 55, 0.6),
+            inset 0 0 10px rgba(255, 215, 0, 0.15);
+    }
+
+    to {
+        box-shadow:
+            0 0 15px #FFD700,
+            0 0 30px #D4AF37,
+            0 0 45px rgba(255, 215, 0, 0.8),
+            inset 0 0 20px rgba(255, 215, 0, 0.35);
+    }
+}
+
+/* ILUMINACIÓN DORADA */
+
+@keyframes brilloBordeDorado {
+    from {
+        box-shadow:
+            0 0 8px #D4AF37,
+            0 0 18px rgba(255, 215, 0, 0.5),
+            inset 0 0 10px rgba(255, 215, 0, 0.15);
+    }
+
+    to {
+        box-shadow:
+            0 0 15px #FFD700,
+            0 0 30px #D4AF37,
+            0 0 45px rgba(255, 215, 0, 0.7),
+            inset 0 0 18px rgba(255, 215, 0, 0.3);
+    }
+}
+
+/* Haz de luz que recorre el borde */
+.pagina-graduacion .foto-tapada::before {
+    content: "";
+    position: absolute;
+    inset: -90%;
+    z-index: -2;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg 285deg,
+        rgba(255, 247, 189, 0.2) 300deg,
+        #ffd700 318deg,
+        #ffffff 328deg,
+        #fff1a8 337deg,
+        transparent 350deg 360deg
+    );
+    animation: recorrerBordeDorado 3.2s linear infinite;
+}
+
+/* Centro oscuro para que el texto siga legible */
+.pagina-graduacion .foto-tapada::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    z-index: -1;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #14213d, #24466b 55%, #14213d);
+}
+
+@keyframes recorrerBordeDorado {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes resplandorCuadroDorado {
+    from {
+        box-shadow:
+            inset 0 0 14px rgba(255, 215, 120, 0.14),
+            0 0 10px rgba(212, 175, 55, 0.48);
+        border-color: #d4af37;
+    }
+    to {
+        box-shadow:
+            inset 0 0 22px rgba(255, 227, 150, 0.3),
+            0 0 20px rgba(255, 215, 0, 0.88),
+            0 0 34px rgba(212, 175, 55, 0.45);
+        border-color: #fff1a8;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagina-graduacion .foto-tapada,
+    .pagina-graduacion .foto-tapada::before {
+        animation-duration: 10s;
+    }
+}
+
+
+/* ==========================================
+    PÁGINA 4 - CUADROS "TOCAR AQUÍ" EN DORADO
+========================================== */
+
+.pagina-graduacion .evento-titulo {
+    background: linear-gradient(
+        135deg,
+        #fff2b0 0%,
+        #ffd700 25%,
+        #d4a017 55%,
+        #b8860b 75%,
+        #ffe88a 100%
+    ) !important;
+
+    color: #573300 !important;
+    border: 2px solid #fff0a6 !important;
+    border-radius: 30px;
+
+    box-shadow:
+        0 0 8px rgba(255, 215, 0, 0.8),
+        0 0 18px rgba(212, 175, 55, 0.7),
+        inset 0 2px 5px rgba(255, 255, 255, 0.7);
+
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+/* ICONOS Y DETALLES */
+.pagina-graduacion .evento-titulo span {
+    color: #754900 !important;
+    text-shadow: 0 0 6px #fff2a6;
+}
+
+/* BRILLO AL PASAR EL CURSOR */
+.pagina-graduacion .evento-card:hover .evento-titulo {
+    box-shadow:
+        0 0 12px #ffd700,
+        0 0 25px rgba(255, 215, 0, 0.9),
+        inset 0 2px 7px rgba(255, 255, 255, 0.8);
+}
+
+/* ==========================================
+    PÁGINA 5 - VIDEO DE GRADUACIÓN
+========================================== */
+
+.pagina-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #000000, #17120a, #000000);
+    overflow-y: auto;
+}
+
+.pagina-video.activa {
+    display: flex;
+}
+
+.video-contenedor {
+    width: 100%;
+    max-width: 950px;
+    text-align: center;
+}
+
+.titulo-video {
+    color: #FFD700;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: bold;
+    text-shadow: 0 0 12px #D4AF37;
+    margin-bottom: 10px;
+}
+
+.subtitulo-video {
+    color: #D4AF37;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+/* MARCO DEL VIDEO */
+.marco-video {
+    width: 100%;
+    border: 3px solid #D4AF37;
+    border-radius: 18px;
+    padding: 5px;
+    background: #000;
+    box-shadow:
+        0 0 12px #FFD700,
+        0 0 25px rgba(212, 175, 55, 0.7),
+        0 0 45px rgba(255, 215, 0, 0.35);
+    animation: videoBrilloDorado 2s infinite alternate;
+}
+
+.marco-video video {
+    display: block;
+    width: 100%;
+    max-height: 65vh;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #000;
+}
+
+@keyframes videoBrilloDorado {
+    from {
+        box-shadow: 0 0 10px #D4AF37;
+    }
+    to {
+        box-shadow:
+            0 0 20px #FFD700,
+            0 0 40px rgba(212, 175, 55, 0.8);
+    }
+}
+
+/* BOTONES PEQUEÑOS AL LADO DERECHO */
+.botones-video {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 10;
+}
+
+/* BOTONES CIRCULARES DORADOS */
+.btn-volver-inicio,
+.btn-salir {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #FFD700;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #D4AF37,
+        #FFD700
+    );
+
+    color: #000000;
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 10px #D4AF37,
+        0 0 20px rgba(255, 215, 0, 0.6);
+
+    transition: 0.3s ease;
+}
+
+.btn-volver-inicio:hover,
+.btn-salir:hover {
+    background: #000000;
+    color: #FFD700;
+    transform: scale(1.15);
+
+    box-shadow:
+        0 0 15px #FFD700,
+        0 0 30px #D4AF37;
+}
+
+/* ======================================
+    VENTANA MODAL - CONFIRMAR SALIDA
+====================================== */
+
+.modal-salir {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
+}
+
+.modal-salir.activa {
+    display: flex;
+}
+
+.contenido-modal-salir {
+    width: 90%;
+    max-width: 400px;
+    padding: 35px 25px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #000000,
+        #241900,
+        #000000
+    );
+
+    border: 2px solid #D4AF37;
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 15px #FFD700,
+        0 0 35px rgba(212, 175, 55, 0.7);
+
+    animation: aparecerModal 0.35s ease;
+}
+
+.contenido-modal-salir h2 {
+    color: #FFD700;
+    font-size: 21px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 12px #D4AF37;
+}
+
+.contenido-modal-salir p {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.botones-confirmacion {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.botones-confirmacion button {
+    min-width: 90px;
+    padding: 12px 25px;
+
+    border: 2px solid #FFD700;
+    border-radius: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #D4AF37,
+        #FFD700
+    );
+
+    color: #000000;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.botones-confirmacion button:hover {
+    background: #000000;
+    color: #FFD700;
+    box-shadow: 0 0 18px #FFD700;
+    transform: scale(1.08);
+}
+
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* GALERÍA: DOS CUADROS LATERALES Y UNA FOTO CENTRAL */
+
+.pagina-graduacion .galeria-graduacion {
+    display: grid !important;
+    grid-template-columns: 250px 350px 250px !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 25px !important;
+    width: 100% !important;
+    max-width: 950px !important;
+    margin: 15px auto !important;
+}
+
+/* CUADROS LATERALES */
+.pagina-graduacion .foto-lateral {
+    width: 250px !important;
+    height: 300px !important;
+    border: 3px solid #D4AF37 !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+}
+
+/* FOTO CENTRAL NORMAL */
+.pagina-graduacion .foto-central {
+    width: 350px !important;
+    height: 350px !important;
+    border: 3px solid #D4AF37 !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.5);
+}
+
+.pagina-graduacion .foto-central img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    display: block;
+}
+
+/* IMÁGENES DE LOS COSTADOS */
+.pagina-graduacion .foto-lateral img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+@media (max-width: 850px) {
+    .pagina-graduacion .galeria-graduacion {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+    }
+
+    .pagina-graduacion .foto-lateral,
+    .pagina-graduacion .foto-central {
+        width: 90% !important;
+        max-width: 350px !important;
+        height: 280px !important;
+        margin: auto;
+    }
+}
+
+
+/* ==========================================
+   ENCABEZADOS DE GRADUACIÓN Y PROMOCIÓN
+========================================== */
+
+.titulo-jornada {
+    text-align: center;
+    padding: 14px 8px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: 1px solid #d4af37;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.titulo-jornada h2 {
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    margin: 0 0 9px;
+    letter-spacing: 0.5px;
+}
+
+.titulo-graduacion {
+    background: linear-gradient(
+        110deg,
+        #102b4d,
+        #28609b,
+        #102b4d
+    );
+}
+
+.titulo-promocion {
+    background: linear-gradient(
+        110deg,
+        #76172a,
+        #bd3048,
+        #76172a
+    );
+}
+
+.hora-programa {
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        #d4af37,
+        #ffe69a,
+        #d4af37
+    );
+
+    color: #17365d;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: Georgia, serif;
+
+    box-shadow: 0 2px 8px rgba(212,175,55,0.35);
+}
+
+/* DISTRIBUCIÓN DE LAS DOS COLUMNAS */
+
+.programa-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.programa-columna {
+    min-width: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .programa-columnas {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo-jornada h2 {
+        font-size: 15px;
+    }
+}
+}
+}
+/* ==========================================
+   AJUSTE GENERAL DEL PROGRAMA 2026
+   DOS COLUMNAS COMPLETAS
+========================================== */
+
+/* Permitir que la página crezca */
+.pagina-interna:has(.hoja-programa) {
+    height: auto !important;
+    min-height: 100%;
+    overflow: visible !important;
+    align-items: flex-start;
+}
+
+/* CUADRO PRINCIPAL */
+.hoja-programa {
+    width: 100% !important;
+    max-width: 1500px !important;
+
+    height: auto !important;
+    min-height: 900px;
+
+    margin: 0 auto;
+    padding: 25px 40px 25px !important;
+
+    box-sizing: border-box;
+    overflow: visible !important;
+}
+
+/* ENCABEZADO */
+.encabezado-programa {
+    margin-bottom: 5px !important;
+}
+
+.encabezado-programa h1 {
+    font-size: 29px;
+}
+
+.encabezado-programa h2 {
+    font-size: 22px;
+}
+
+/* LAS DOS COLUMNAS */
+.programa-columnas {
+    display: grid !important;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr)) !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* CADA COLUMNA */
+.programa-columna {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* ENCABEZADOS DE HORARIOS */
+.titulo-jornada {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 115px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CUADROS DE ACTIVIDADES */
+.bloque-programa {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 16px 20px !important;
+
+    height: auto !important;
+    min-height: 0;
+}
+
+/* TÍTULOS DE ACTIVIDADES */
+.bloque-programa h3 {
+    font-size: 16px;
+    padding: 13px 10px;
+}
+
+/* TEXTOS */
+.bloque-programa ol {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    padding-left: 30px;
+}
+
+.bloque-programa li {
+    margin-bottom: 8px;
+    padding-left: 4px;
+}
+
+/* PIE DE PÁGINA */
+.pie-programa {
+    margin-top: 25px;
+    padding-bottom: 10px;
+}
+
+/* ==========================================
+    ADAPTACIÓN PARA PANTALLAS PEQUEÑAS
+========================================== */
+
+@media (max-width: 700px) {
+
+    .pagina-interna:has(.hoja-programa) {
+        overflow-y: auto !important;
+    }
+
+    .hoja-programa {
+        min-height: 0;
+        padding: 20px 12px !important;
+    }
+
+    .programa-columnas {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+
+    .bloque-programa ol {
+        font-size: 13px !important;
+    }
+}
+
+
+/* ==========================================
+    DISEÑO FINAL - DOS COLUMNAS 2026
+========================================== */
+
+.hoja-programa {
+    width: 100% !important;
+    max-width: 1500px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 20px 30px !important;
+    box-sizing: border-box;
+    overflow: visible !important;
+}
+
+.programa-columnas {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 35px !important;
+    width: 100% !important;
+    align-items: start !important;
+}
+
+.programa-columna {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.titulo-jornada {
+    width: 100% !important;
+    min-height: 95px;
+    box-sizing: border-box;
+    margin: 0 !important;
+}
+
+.bloque-programa {
+    width: 100% !important;
+    height: auto !important;
+    box-sizing: border-box;
+    padding: 15px 18px !important;
+}
+
+.bloque-programa ol {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+}
+
+.bloque-programa li {
+    margin-bottom: 7px !important;
+}
+
+/* PERMITIR QUE LA HOJA CREZCA */
+.pagina-interna:has(.hoja-programa) {
+    height: auto !important;
+    min-height: 100%;
+    overflow: visible !important;
+}
+
+@media (max-width: 700px) {
+    .programa-columnas {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+/* ==========================================
+    CUADROS DE GRADUACIÓN Y PROMOCIÓN
+    MÁS LARGOS Y CENTRADOS
+========================================== */
+
+.titulo-jornada {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 12px 15px !important;
+    min-height: 85px !important;
+
+    margin: 0 auto 15px !important;
+
+    display: flex;
+    flex-direction: row !important;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+
+    padding: 15px 20px !important;
+    box-sizing: border-box;
+}
+
+.titulo-jornada h2 {
+    margin: 0 !important;
+    text-align: center;
+    font-size: 15px !important;
+}
+
+/* HORARIOS */
+.hora-programa {
+    white-space: nowrap;
+    margin: 0;
+    font-size: 13px !important;
+}
+
+/* ==========================================
+    CUADROS DE RECEPCIÓN, CEREMONIA Y DEMÁS
+    MÁS ANCHOS Y CENTRADOS
+========================================== */
+
+.bloque-programa {
+    width: 95% !important;
+    max-width: 650px !important;
+
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    padding: 17px 22px !important;
+    box-sizing: border-box;
+}
+
+/* TÍTULOS DE LOS CUADROS */
+.bloque-programa h3 {
+    width: 100%;
+    text-align: center;
+    padding: 14px 10px !important;
+    box-sizing: border-box;
+    font-size: 13px !important;
+}
+
+/* TEXTO DE LAS ACTIVIDADES */
+.bloque-programa ol {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    padding-left: 30px !important;
+}
+
+/* ==========================================
+    MANTENER LAS DOS COLUMNAS
+========================================== */
+
+.programa-columnas {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 25px !important;
+    width: 100% !important;
+    align-items: start;
+}
+
+@media (max-width: 700px) {
+    .titulo-jornada {
+        flex-direction: column !important;
+        gap: 8px;
+    }
+
+    .bloque-programa,
+    .titulo-jornada {
+        width: 100% !important;
+    }
+}
+
+
+/* ==========================================
+    DISTRIBUCIÓN DEFINITIVA DE DOS COLUMNAS
+========================================== */
+
+.hoja-programa .programa-columnas {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+    width: 100% !important;
+    max-width: 1350px !important;
+    margin: 5px auto !important;
+    gap: 25px !important;
+
+    align-items: start !important;
+    box-sizing: border-box !important;
+}
+
+.hoja-programa .programa-columna {
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+
+    gap: 18px !important;
+    margin: 0 !important;
+}
+
+/* ==========================================
+    ENCABEZADOS HORIZONTALES Y CENTRADOS
+========================================== */
+
+.hoja-programa .titulo-jornada {
+    width: 100% !important;
+    max-width: none !important;
+
+    min-height: 105px !important;
+    margin: 0 auto !important;
+
+    padding: 15px 20px !important;
+    box-sizing: border-box !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+
+    gap: 9px !important;
+    text-align: center !important;
+}
+
+.titulo-jornada h2 {
+    width: 100%;
+    font-size: 19px !important;
+    text-align: center !important;
+    margin: 0 !important;
+}
+
+.hora-programa {
+    display: inline-block;
+    white-space: nowrap;
+    margin: 0 auto !important;
+}
+
+/* ==========================================
+    CUADROS DE ACTIVIDADES MÁS ANCHOS
+========================================== */
+
+.hoja-programa .bloque-programa {
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 0 auto !important;
+    padding: 20px 24px !important;
+
+    height: auto !important;
+    box-sizing: border-box !important;
+}
+
+.hoja-programa .bloque-programa h3 {
+    width: 100% !important;
+    box-sizing: border-box !important;
+
+    text-align: center !important;
+    padding: 14px 10px !important;
+    font-size: 17px !important;
+}
+
+.hoja-programa .bloque-programa ol {
+    padding-left: 30px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+
+.hoja-programa .bloque-programa li {
+    margin-bottom: 8px !important;
+}
+
+/* ==========================================
+    HOJA QUE CRECE SEGÚN EL CONTENIDO
+========================================== */
+
+.hoja-programa {
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    overflow: visible !important;
+}
+
+/* ==========================================
+    VISTA PARA MÓVILES
+========================================== */
+
+@media (max-width: 700px) {
+
+    .hoja-programa .programa-columnas {
+        grid-template-columns: 1fr !important;
+    }
+
+    .hoja-programa .titulo-jornada {
+        min-height: 90px !important;
+    }
+}
+
+
+/* CENTRAR LAS DOS COLUMNAS EN LA HOJA */
+.hoja-programa .programa-columnas {
+    width: 100% !important;
+    max-width: 1250px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    justify-content: center !important;
+    gap: 30px !important;
+}
+
+/* CENTRAR LOS CUADROS DE HORARIOS */
+.hoja-programa .titulo-jornada {
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* CENTRAR LOS CUADROS DE ACTIVIDADES */
+.hoja-programa .bloque-programa {
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+
+/* SUBIR LOS CUADROS */
+.hoja-programa .programa-columnas {
+    margin-top: 5px !important;
+    gap: 30px !important;
+}
+
+/* ACERCAR LOS CUADROS DE ACTIVIDADES */
+.hoja-programa .programa-columna {
+    gap: 12px !important;
+}
+
+/* SUBIR LOS ENCABEZADOS DE HORARIOS */
+.hoja-programa .titulo-jornada {
+    margin-top: -5px !important;
+}
+
+/* CUADROS DE CEREMONIA Y PROMOCIÓN */
+.hoja-programa .programa-columnas {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 1250px !important;
+    margin: 5px auto 10px !important;
+    gap: 25px !important;
+    justify-content: center !important;
+    align-items: start !important;
+}
+
+.hoja-programa .titulo-jornada {
+    width: 100% !important;
+    min-height: 65px !important;
+    padding: 8px 12px !important;
+    box-sizing: border-box !important;
+    border-radius: 15px !important;
+}
+
+.hoja-programa .titulo-jornada h2 {
+    font-size: 17px !important;
+    line-height: 1.1 !important;
+    margin: 0 0 8px !important;
+}
+
+.hoja-programa .hora-programa {
+    font-size: 12px !important;
+    padding: 5px 18px !important;
+}
+
+.encabezado-programa {
+    margin-bottom: 5px !important;
+}
+
+.programa-columnas {
+    margin-top: 0 !important;
+    margin-bottom: 10px !important;
+}
+
+
+/* ==========================================
+   PÁGINA 3 - PROGRAMA OFICIAL
+========================================== */
+
+.hoja-programa {
+    width: 100%;
+    min-height: 100%;
+    padding: 20px 25px;
+    box-sizing: border-box;
+    background: linear-gradient(
+        135deg,
+        #fffdf5,
+        #f8efd9,
+        #ffffff
+    );
+}
+
+/* ENCABEZADO */
+
+.encabezado-programa {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.encabezado-programa h1 {
+    color: #17365D;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin: 0 0 3px;
+}
+
+.encabezado-programa h2 {
+    color: #9B2335;
+    font-size: 18px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.linea-dorada {
+    width: 120px;
+    height: 3px;
+    margin: 10px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #D4AF37,
+        #F5D77A,
+        #D4AF37,
+        transparent
+    );
+}
+
+/* DOS COLUMNAS */
+
+.programa-columnas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    align-items: stretch;
+}
+
+/* CADA COLUMNA */
+
+.programa-columna {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* TÍTULOS DE JORNADA */
+
+.titulo-jornada {
+    min-height: 65px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: 0 0 10px;
+    padding: 8px;
+    box-sizing: border-box;
+    border-radius: 3px;
+    color: white;
+}
+
+.titulo-jornada h2 {
+    font-size: 16px;
+    margin: 0 0 5px;
+    font-weight: 900;
+}
+
+.titulo-graduacion {
+    background: linear-gradient(
+        135deg,
+        #17365D,
+        #244D78,
+        #102B4C
+    );
+}
+
+.titulo-promocion {
+    background: linear-gradient(
+        135deg,
+        #8B1E35,
+        #A82945,
+        #70162B
+    );
+}
+
+/* HORARIOS */
+
+.hora-programa {
+    background: linear-gradient(
+        135deg,
+        #E5BD48,
+        #F7DC7C
+    );
+    color: #17365D;
+    padding: 4px 22px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+/* BLOQUES DE CONTENIDO */
+
+.bloque-programa {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #D8C58C;
+    border-radius: 12px;
+    background: rgba(255, 253, 245, 0.90);
+    box-shadow: 0 3px 10px rgba(23, 54, 93, 0.08);
+}
+
+/* SUBTÍTULOS */
+
+.bloque-programa h3 {
+    background: linear-gradient(
+        135deg,
+        #17365D,
+        #244D78
+    );
+    color: #FFFFFF;
+    text-align: center;
+    padding: 10px 5px;
+    border-radius: 8px;
+    font-size: 15px;
+    margin: 0 0 12px;
+    box-shadow: 0 3px 8px rgba(23, 54, 93, 0.18);
+}
+
+.bloque-programa h3 span {
+    color: #F5D36D;
+    margin-right: 8px;
+}
+
+/* LISTA DE ACTIVIDADES */
+
+.bloque-programa ol {
+    padding-left: 30px;
+    margin: 0;
+}
+
+.bloque-programa li {
+    color: #26364A;
+    font-size: 13px;
+    line-height: 1.35;
+    padding-left: 4px;
+    margin-bottom: 7px;
+    text-align: left;
+}
+
+.bloque-programa li::marker {
+    color: #B28A24;
+    font-weight: bold;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .programa-columnas {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .encabezado-programa h1 {
+        font-size: 20px;
+    }
+
+    .bloque-programa li {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==========================================
+   REDUCIR TEXTO DE LAS ACTIVIDADES
+   PROGRAMA OFICIAL - PÁGINA 3
+========================================== */
+
+/* Texto de todas las actividades */
+.bloque-programa ol {
+    padding-left: 24px;
+    margin: 0;
+}
+
+/* Letras de las actividades */
+.bloque-programa li {
+    font-size: 10px;
+    line-height: 1.15;
+    margin-bottom: 4px;
+    padding-left: 2px;
+}
+
+/* Reducir espacio interno del cuadro */
+.bloque-programa {
+    padding: 9px 11px;
+}
+
+/* Mantener el subtítulo legible */
+.bloque-programa h3 {
+    font-size: 13px;
+    padding: 8px 4px;
+    margin-bottom: 9px;
+}

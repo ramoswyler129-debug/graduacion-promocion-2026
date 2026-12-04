@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graduación 2026 - UNDAC</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="funciones.js" defer></script>
+</head>
+<body>
+
+<div class="contenedor portada-activa" id="contenedor">
+
+    <!-- PÁGINA 1: PORTADA -->
+    <!-- LÍNEA DORADA INFERIOR DE CIERRE -->
+    <div class="linea-cierre-dorada"></div> 
+    <div class="tira-dorada tira-izquierda" aria-hidden="true"></div>
+    <div class="tira-dorada tira-derecha" aria-hidden="true"></div>
+    <div class="tira-dorada tira-superior" aria-hidden="true"></div>
+    <section class="pagina activa portada">
+
+        <div class="cabecera-logos">
+
+            <div class="grupo-logo">
+                <img src="imagenes/tecnologia.png" alt="Tecnología Informática">
+                <p>TECNOLOGÍA INFORMÁTICA<br>Y TELECOMUNICACIONES</p>
+            </div>
+
+            <div class="grupo-central">
+                <div class="escudo-estrellas">
+                    <span>✦</span>
+                    <img src="imagenes/undac.png" alt="Escudo UNDAC">
+                    <span>✦</span>
+                </div>
+            </div>
+
+            <div class="grupo-logo">
+                <img src="imagenes/matematica.png" alt="Matemática y Física">
+                <p>MATEMÁTICA<br>Y FÍSICA</p>
+            </div>
+
+        </div>
+
+        <div class="contenido-portada">
+            <p class="universidad-portada">UNIVERSIDAD NACIONAL</p>
+            <h1>DANIEL ALCIDES CARRIÓN</h1>
+            <div class="linea"></div>
+            <h2>PROMOCIÓN 2026</h2>
+            <p class="especialidad">GENERACIÓN DORADA – INNOVACIÓN Y SABER</p>
+            <p class="frase">"Los sueños se construyen con esfuerzo y perseverancia"</p>
+
+            <button class="boton-principal" data-ir="1">
+                DESCUBRIR INVITACIÓN
+            </button>
+        </div>
+
+        <!-- ILUSTRACIONES INFERIORES -->
+        <img src="imagenes/virrete.png" alt="Birrete de graduación" class="birrete-portada">
+        <img src="imagenes/graduados.png" alt="Graduados UNDAC 2026" class="graduados-portada">
+
+    </section>
+
+    <!-- PÁGINA 2: INVITACIÓN FORMAL -->
+    <section class="pagina pagina-mensaje">
+
+        <div class="hoja-horizontal">
+
+            <div class="ribete-esquina"></div>
+
+            <div class="contenido-hoja">
+
+                <div class="encabezado-hoja">
+
+
+                <div class="imagen-birrete">
+                <img src="imagenes/virete.png" alt="Birrete de graduación">
+                </div>
+
+                    <h1>INVITACIÓN DE GRADUACIÓN</h1>
+
+                    <h2>Y PROMOCIÓN 2026</h2>
+
+                    <p class="frase-hoja">
+                        Una etapa que culmina, un sueño que comienza.
+                    </p>
+
+                </div>
+
+                <div class="separador-hoja"></div>
+
+                <h3>
+                    ¡BIENVENIDO(A) A UN MOMENTO MUY ESPECIAL!
+                </h3>
+
+                <p>
+                        Reciba un cordial y afectuoso saludo. 
+                        Es un verdadero placer dirigirme a usted y presentarme ante su distinguida persona.
+                        Por medio de esta invitación virtual, tengo el honor y la inmensa alegría de hacerle 
+                        llegar una invitación muy especial para que me acompañe a celebrar uno de los acontecimientos 
+                        más importantes y significativos de mi vida: la culminación de mi formación académica y el inicio 
+                        de una nueva etapa llena de sueños, metas y oportunidades.
+
+
+                </p>
+
+                <p>
+                        Después de un camino recorrido con esfuerzo, dedicación y perseverancia, 
+                        ha llegado el momento de celebrar este logro tan anhelado, compartiendo con familiares, 
+                        amigos y personas especiales que han formado parte de esta hermosa historia.
+                        Con mucha emoción, tengo el agrado de invitarle a compartir conmigo estas dos celebraciones especiales:
+                            🎓 CEREMONIA DE GRADUACIÓN
+                                Fecha: 26 de diciembre de 2026,
+                                Hora: 10:00 a. m.
+
+                            🎉 FIESTA DE PROMOCIÓN 2026,
+                                Fecha: 26 de diciembre de 2026
+                                Hora: 08:00 p. m.
+
+                        Me sentiría profundamente honrado de contar con su distinguida 
+                        presencia en estas ocasiones tan especiales, 
+                        pues su compañía hará aún más memorable esta celebración.
+                </p>
+
+                <p class="despedida-hoja">
+                        ¡Será un gusto tenerle como parte de este momento inolvidable!
+                </p>
+
+            </div>
+
+            <!-- INFORMACIÓN DEL EVENTO -->
+            <div class="informacion-inferior">
+
+            <div class="contenedores-evento">
+
+    <!-- LUGAR DE CELEBRACIÓN -->
+    <div class="evento-card lugar-card">
+        <div class="evento-titulo">
+            <span>★</span>
+            LUGAR DE LA CELEBRACIÓN
+            <span>★</span>
+        </div>
+
+        <div class="evento-contenido">
+            <div class="ubicacion-icono">🏛️</div>
+
+            <div class="ubicacion-info">
+                <p>Cerro de Pasco - Ibiza Local</p>
+                <a href=https://maps.app.goo.gl/WDtPVtLxjDe6MdBk8
+                target="_blank">
+                    Ver ubicación en Google Maps
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRMACIÓN DE ASISTENCIA -->
+    <div class="evento-card asistencia-card">
+        <div class="evento-titulo">
+            <span>★</span>
+            CONFIRMACIÓN DE ASISTENCIA
+            <span>★</span>
+        </div>
+
+        <div class="asistencia-contenido">
+            <p>Nos encantaría contar con tu presencia.</p>
+
+            <button class="btn-asistencia" id="btnAsistencia">
+                ✓ ASISTENCIA MARCADA
+            </button>
+
+            <p class="agradecimiento">
+                ¡Muchas gracias por tu interés en acompañarnos!
+            </p>
+        </div>
+    </div>
+
+</div>
+
+    </section>
+
+        
+<!-- ==========================================
+     PÁGINA 3: PROGRAMA OFICIAL
+========================================== -->
+<section class="pagina pagina-interna">
+
+    <div class="hoja-programa">
+
+        <!-- ENCABEZADO PRINCIPAL -->
+        <header class="encabezado-programa">
+
+            <h1>FIESTA DE PROMOCIÓN 2026</h1>
+
+            <h2>PROGRAMA OFICIAL</h2>
+
+            <div class="linea-dorada"></div>
+
+        </header>
+
+        <!-- CONTENEDOR DE LAS DOS COLUMNAS -->
+        <div class="programa-columnas">
+
+            <!-- =================================
+                 COLUMNA IZQUIERDA: GRADUACIÓN
+            ================================== -->
+            <div class="programa-columna">
+
+                <!-- TÍTULO Y HORA -->
+                <div class="titulo-jornada titulo-graduacion">
+
+                    <h2>CEREMONIA DE GRADUACIÓN</h2>
+
+                    <span class="hora-programa">10:00 AM</span>
+
+                </div>
+
+                <!-- CONTENIDO -->
+                <section class="bloque-programa">
+
+                    <h3>
+                        <span>I.</span> RECEPCIÓN Y APERTURA
+                    </h3>
+
+                    <ol>
+                        <li>Recepción y bienvenida a las autoridades, docentes, graduados e invitados.</li>
+
+                        <li>Presentación de las autoridades universitarias y docentes invitados.</li>
+
+                        <li>Ingreso de los integrantes de la graduación 2026.</li>
+
+                        <li>Entonación del Himno Nacional del Perú.</li>
+
+                        <li>Entonación del Himno de Pasco.</li>
+
+                        <li>Palabras de bienvenida a cargo de nuestro maestro de ceremonia.</li>
+
+                        <li>Palabras del director: Dr. Armando CARHUACHIN MARCELO.</li>
+
+                        <li>Palabras de bienvenida a cargo del presidente del aula.</li>
+
+                        <li>Imposición de diplomas, medallas de reconocimiento y cambio de borla.</li>
+
+                        <li>Ceremonia de cruces de velas.</li>
+
+                        <li>Brindis de honor.</li>
+
+                        <li>Sesión fotográfica oficial.</li>
+
+                        <li>Lanzamiento de birretes.</li>
+
+                        <li>Palabras de despedida.</li>
+                    </ol>
+
+                </section>
+
+            </div>
+
+
+            <!-- =================================
+                COLUMNA DERECHA: PROMOCIÓN
+            ================================== -->
+            <div class="programa-columna">
+
+                <!-- TÍTULO Y HORA -->
+                <div class="titulo-jornada titulo-promocion">
+
+                    <h2>FIESTA DE PROMOCIÓN</h2>
+
+                    <span class="hora-programa">8:00 PM</span>
+
+                </div>
+
+                <!-- CONTENIDO -->
+                <section class="bloque-programa">
+
+                    <h3>
+                        <span>I.</span> RECEPCIÓN Y APERTURA
+                    </h3>
+
+                    <ol>
+                        <li>Presentación de los estudiantes de la Promoción 2026.</li>
+
+                        <li>Palabras a cargo del coordinador de Matemática y Física.</li>
+
+                        <li>Palabras a cargo del coordinador de Tecnología Informática y Telecomunicaciones.</li>
+
+                        <li>Palabras de promoción a cargo del delegado general.</li>
+
+                        <li>Entrega de recordatorios.</li>
+
+                        <li>Palabras de agradecimiento.</li>
+
+                        <li>Vals de honor de los graduados con sus padres y acompañantes.</li>
+
+                        <li>Sesión fotográfica oficial.</li>
+
+                        <li>Entrega de reconocimiento al padrino.</li>
+
+                        <li>Hora loca universitaria.</li>
+
+                        <li>Fiesta de gala.</li>
+                    </ol>
+
+                </section>
+
+            </div>
+
+        </div>
+        <!-- FIN DE LAS DOS COLUMNAS -->
+
+    </div>
+
+</section>
+<!-- FIN PÁGINA 3 -->
+
+<!-- ==========================================
+    PÁGINA 4: GRAN RECUERDO
+========================================== -->
+
+<section class="pagina pagina-interna pagina-graduacion">
+
+    <div class="contenedor-recuerdo">
+
+        <!-- ENCABEZADO -->
+        <header class="encabezado-recuerdo">
+
+            <h2 class="titulo-recuerdo">
+                ¡NUESTRO GRAN MOMENTO!
+            </h2>
+
+            <p class="subtitulo-recuerdo">
+                PROMOCIÓN 2026 · GENERACIÓN DORADA ✦ ✧ ✦
+            </p>
+
+            <div class="destellos-separador"></div>
+
+            <p class="mensaje-recuerdo">
+                Una etapa termina, pero nuestros recuerdos vivirán
+                para siempre.
+            </p>
+
+        </header>
+
+
+        <!-- GALERÍA DE FOTOGRAFÍAS -->
+<div class="zona-fotografia">
+    <div class="galeria-graduacion">
+
+        <div class="foto-lateral foto-clickeable"
+            data-nombre="✩Juntos vivimos momentos inolvidables✩">
+            <img src="Imagenes/foto grupal 1.jpeg" alt="Alumnos Graduados">
+            <div class="foto-tapada">✨ Toca aquí</div>
+        </div>
+
+        <!-- IMAGEN CENTRAL NORMAL -->
+        <div class="foto-central">
+        <img src="Imagenes/perro graduado.png" alt="✨">
+        </div>
+
+        <div class="foto-lateral foto-clickeable"
+            data-nombre="✩Una generación, mil recuerdos para siempre✩">
+            <img src="Imagenes/foto grupal 2.jpeg" alt="Asesor y alumno">
+            <div class="foto-tapada">✨ Toca aquí</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ==================================
+    VENTANA EMERGENTE DE FOTOGRAFÍAS
+================================== -->
+
+<div id="ventanaFoto" class="ventana-foto">
+
+    <div class="contenido-ventana">
+
+        <button class="cerrar-ventana" id="cerrarFoto">
+            &times;
+        </button>
+
+        <h2 id="nombreFoto"></h2>
+
+        <div class="imagen-ampliada">
+            <img id="fotoAmpliada" src="" alt="">
+        </div>
+
+        <p class="mensaje-ventana">
+            🎓 Hoy cerramos una etapa, pero los recuerdos y la amistad nos acompañarán toda la vida🎓
+        </p>
+
+    </div>
+
+</div>
+
+        <!-- BOTÓN VOLVER AL INICIO -->
+        <div class="controles-laterales">
+
+            <button class="boton-principal reiniciar">
+                VOLVER AL INICIO ↺
+            </button>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+    <!-- NAVEGACIÓN -->
+<nav class="navegacion">
+    <button class="boton-nav" id="anterior" disabled>
+        ❮ Anterior
+    </button>
+
+    <span class="indicador-pagina" id="indicadorPagina">
+        1 / 4
+    </span>
+
+    <button class="boton-nav" id="siguiente">
+        Siguiente ❯
+    </button>
+</nav>
+
+</main>
+
+<!-- PRIMERA CANCIÓN: PÁGINAS 1 AL 4 -->
+<audio id="musicaPrimera" loop preload="auto">
+    <source src="musica1/PEDRO SUAREZ-VERTIZ - Cuando pienses en volver (Video Oficial).mp3" type="audio/mpeg">
+</audio>
+
+<!-- SEGUNDA CANCIÓN: PÁGINA 5 -->
+<audio id="musicaSegunda" loop preload="auto">
+    <source src="musica1/Los Graduados.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ==========================================
+        PÁGINA 5 - VIDEO DE GRADUACIÓN
+========================================== -->
+
+<section class="pagina pagina-video" id="pagina5">
+
+    <div class="marco-video">
+    <video
+        id="videoGraduacion"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        controlslist="nodownload noplaybackrate"
+        disablepictureinpicture
+        oncontextmenu="return false;">
+
+        <source src="video/Graduación Video.mp4" type="video/mp4">
+
+        Tu navegador no admite la reproducción de video.
+    </video>
+</div>
+
+        <div class="botones-video">
+
+    <button class="btn-volver-inicio"
+            onclick="volverAlInicio()"
+            title="Volver al inicio">
+        V
+    </button>
+
+    <button class="btn-salir"
+            onclick="salirTarjeta()"
+            title="Salir">
+        S
+    </button>
+
+</div>
+
+</div>
+
+    </div>
+
+</section>
+
+<!-- VENTANA DE CONFIRMACIÓN PARA SALIR -->
+<div id="modalSalir" class="modal-salir">
+
+    <div class="contenido-modal-salir">
+
+        <h2>✦ GENERACIÓN DORADA ✦</h2>
+
+        <p>¿DESEAS SALIR DE LA TARJETA VIRTUAL?</p>
+
+        <div class="botones-confirmacion">
+
+            <button onclick="confirmarSalida()">
+                SÍ
+            </button>
+
+            <button onclick="cancelarSalida()">
+                NO
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+</body>
+
+</html>
